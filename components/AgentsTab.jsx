@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, XCircle, FileText, ListChecks, Bot, ExternalLink, Copy, Check } from "lucide-react";
-import { useTheme, panelStyle } from "./ThemeContext";
+
 import { Eyebrow } from "./Pill";
 
 const AGENT_STATS = [
@@ -96,8 +96,7 @@ ${f.testing}
 }
 
 export function AgentsTab() {
-  const c = useTheme();
-  const [form, setForm] = useState(defaultAgentForm());
+    const [form, setForm] = useState(defaultAgentForm());
   const [copied, setCopied] = useState(false);
   const md = useMemo(() => buildAgentsMd(form), [form]);
   const lineCount = md.split("\n").length;
@@ -111,46 +110,46 @@ export function AgentsTab() {
     setTimeout(() => setCopied(false), 1500);
   };
 
-  const inputCls = "devlab-font-mono devlab-input text-sm px-3 py-2 rounded-lg border outline-none w-full";
-  const inputStyle = { borderColor: c.border, background: c.bg, color: c.text };
-  const fieldLabel = (t) => <label className="devlab-font-mono text-xs block mb-1" style={{ color: c.muted }}>{t}</label>;
+  const inputCls = "font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full";
+  const inputStyle = "border-border bg-main text-textMain";
+  const fieldLabel = (t) => <label className="font-mono text-xs block mb-1 text-muted">{t}</label>;
 
   return (
     <div>
       <Eyebrow colorKey="purple">agents.md — briefing your AI agent</Eyebrow>
-      <h2 className="devlab-font-sans text-2xl font-bold mb-4" style={{ color: c.text }}>Write context files agents actually use.</h2>
+      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Write context files agents actually use.</h2>
 
       {/* stats strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {AGENT_STATS.map((s) => (
-          <div key={s.label} className="p-3 rounded-lg border text-center" style={panelStyle(c)}>
-            <div className="devlab-font-mono font-bold text-lg" style={{ color: c.purple }}>{s.value}</div>
-            <div className="devlab-font-mono text-[10px] mt-0.5" style={{ color: c.muted }}>{s.label}</div>
+          <div key={s.label} className="p-3 rounded-lg border text-center glass-panel">
+            <div className="font-mono font-bold text-lg text-purple">{s.value}</div>
+            <div className="font-mono text-[10px] mt-0.5 text-muted">{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* do / don't */}
       <div className="grid sm:grid-cols-2 gap-4 mb-6">
-        <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+        <div className="p-4 rounded-lg border glass-panel">
           <div className="flex items-center gap-1.5 mb-2">
-            <CheckCircle2 size={15} color={c.green} />
-            <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.green }}>Do</h3>
+            <CheckCircle2 size={15} className="text-green" />
+            <h3 className="font-sans font-semibold text-sm text-green">Do</h3>
           </div>
           <ul className="space-y-2">
             {AGENT_DOS.map((d, i) => (
-              <li key={i} className="devlab-font-sans text-sm leading-relaxed" style={{ color: c.muted }}>· {d}</li>
+              <li key={i} className="font-sans text-sm leading-relaxed text-muted">· {d}</li>
             ))}
           </ul>
         </div>
-        <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+        <div className="p-4 rounded-lg border glass-panel">
           <div className="flex items-center gap-1.5 mb-2">
-            <XCircle size={15} color={c.red} />
-            <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.red }}>Don't</h3>
+            <XCircle size={15} className="text-red" />
+            <h3 className="font-sans font-semibold text-sm text-red">Don't</h3>
           </div>
           <ul className="space-y-2">
             {AGENT_DONTS.map((d, i) => (
-              <li key={i} className="devlab-font-sans text-sm leading-relaxed" style={{ color: c.muted }}>· {d}</li>
+              <li key={i} className="font-sans text-sm leading-relaxed text-muted">· {d}</li>
             ))}
           </ul>
         </div>
@@ -159,14 +158,14 @@ export function AgentsTab() {
       {/* section reference */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 mb-2">
-          <ListChecks size={15} color={c.purple} />
-          <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.text }}>What goes in each section</h3>
+          <ListChecks size={15} className="text-purple" />
+          <h3 className="font-sans font-semibold text-sm text-textMain">What goes in each section</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-2">
           {AGENT_SECTIONS.map((s) => (
-            <div key={s.name} className="p-3 rounded-lg border" style={panelStyle(c)}>
-              <div className="devlab-font-mono text-xs font-semibold mb-1" style={{ color: c.purple }}>{s.name}</div>
-              <div className="devlab-font-sans text-xs leading-relaxed" style={{ color: c.muted }}>{s.desc}</div>
+            <div key={s.name} className="p-3 rounded-lg border glass-panel">
+              <div className="font-mono text-xs font-semibold mb-1 text-purple">{s.name}</div>
+              <div className="font-sans text-xs leading-relaxed text-muted">{s.desc}</div>
             </div>
           ))}
         </div>
@@ -175,39 +174,39 @@ export function AgentsTab() {
       {/* builder */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 mb-2">
-          <FileText size={15} color={c.purple} />
-          <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.text }}>Build your own</h3>
+          <FileText size={15} className="text-purple" />
+          <h3 className="font-sans font-semibold text-sm text-textMain">Build your own</h3>
         </div>
         <div className="grid lg:grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg border space-y-3" style={panelStyle(c)}>
+          <div className="p-4 rounded-lg border space-y-3 glass-panel">
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("project name")}<input className={inputCls} style={inputStyle} value={form.projectName} onChange={set("projectName")} /></div>
-              <div>{fieldLabel("stack")}<input className={inputCls} style={inputStyle} value={form.stack} onChange={set("stack")} /></div>
+              <div>{fieldLabel("project name")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></div>
+              <div>{fieldLabel("stack")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></div>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("install")}<input className={inputCls} style={inputStyle} value={form.install} onChange={set("install")} /></div>
-              <div>{fieldLabel("dev")}<input className={inputCls} style={inputStyle} value={form.dev} onChange={set("dev")} /></div>
-              <div>{fieldLabel("build")}<input className={inputCls} style={inputStyle} value={form.build} onChange={set("build")} /></div>
-              <div>{fieldLabel("test")}<input className={inputCls} style={inputStyle} value={form.test} onChange={set("test")} /></div>
+              <div>{fieldLabel("install")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.install} onChange={set("install")} /></div>
+              <div>{fieldLabel("dev")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.dev} onChange={set("dev")} /></div>
+              <div>{fieldLabel("build")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.build} onChange={set("build")} /></div>
+              <div>{fieldLabel("test")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.test} onChange={set("test")} /></div>
             </div>
-            <div>{fieldLabel("always do (one per line)")}<textarea rows={3} className={inputCls} style={inputStyle} value={form.always} onChange={set("always")} /></div>
-            <div>{fieldLabel("ask first (one per line)")}<textarea rows={3} className={inputCls} style={inputStyle} value={form.askFirst} onChange={set("askFirst")} /></div>
-            <div>{fieldLabel("never do (one per line)")}<textarea rows={3} className={inputCls} style={inputStyle} value={form.never} onChange={set("never")} /></div>
-            <div>{fieldLabel("code style")}<textarea rows={2} className={inputCls} style={inputStyle} value={form.codeStyle} onChange={set("codeStyle")} /></div>
-            <div>{fieldLabel("testing")}<textarea rows={2} className={inputCls} style={inputStyle} value={form.testing} onChange={set("testing")} /></div>
+            <div>{fieldLabel("always do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.always} onChange={set("always")} /></div>
+            <div>{fieldLabel("ask first (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.askFirst} onChange={set("askFirst")} /></div>
+            <div>{fieldLabel("never do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.never} onChange={set("never")} /></div>
+            <div>{fieldLabel("code style")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.codeStyle} onChange={set("codeStyle")} /></div>
+            <div>{fieldLabel("testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></div>
           </div>
 
-          <div className="p-4 rounded-lg border flex flex-col" style={panelStyle(c)}>
+          <div className="p-4 rounded-lg border flex flex-col glass-panel">
             <div className="flex items-center justify-between mb-2">
-              <span className="devlab-font-mono text-xs" style={{ color: c.muted }}>AGENTS.md preview</span>
-              <button onClick={copyMd} className="devlab-font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border" style={{ borderColor: c.border, color: c.muted }}>
+              <span className="font-mono text-xs text-muted">AGENTS.md preview</span>
+              <button onClick={copyMd} className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted">
                 {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "copied" : "copy"}
               </button>
             </div>
-            <pre className="devlab-font-mono text-xs rounded-lg p-3 overflow-auto flex-1 whitespace-pre-wrap" style={{ background: c.bg, color: c.text, border: `1px solid ${c.border}` }}>
+            <pre className="font-mono text-xs rounded-lg p-3 overflow-auto flex-1 whitespace-pre-wrap bg-main text-textMain border border-border">
               {md}
             </pre>
-            <p className="devlab-font-mono text-[11px] mt-2" style={{ color: lineCount > 150 ? c.red : c.muted }}>
+            <p className={`font-mono text-[11px] mt-2 ${lineCount > 150 ? "text-red" : "text-muted"}`}>
               {lineCount} lines · {byteSize} bytes {lineCount > 150 ? "— trim toward 150 lines" : "· within the recommended range"}
             </p>
           </div>
@@ -217,8 +216,8 @@ export function AgentsTab() {
       {/* resources */}
       <div>
         <div className="flex items-center gap-1.5 mb-2">
-          <Bot size={15} color={c.purple} />
-          <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.text }}>Further reading</h3>
+          <Bot size={15} className="text-purple" />
+          <h3 className="font-sans font-semibold text-sm text-textMain">Further reading</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {AGENT_RESOURCES.map((r) => (
@@ -227,14 +226,13 @@ export function AgentsTab() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity"
-              style={panelStyle(c)}
+              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity glass-panel"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="devlab-font-sans text-sm font-semibold" style={{ color: c.text }}>{r.title}</span>
-                <ExternalLink size={13} color={c.muted} />
+                <span className="font-sans text-sm font-semibold text-textMain">{r.title}</span>
+                <ExternalLink size={13} className="text-muted" />
               </div>
-              <p className="devlab-font-sans text-xs leading-relaxed" style={{ color: c.muted }}>{r.blurb}</p>
+              <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
             </a>
           ))}
         </div>

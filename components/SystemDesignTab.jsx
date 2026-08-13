@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BookOpen, Network, Server, Zap, Database, Layers, Shield, GitBranch, Gauge, Binary, CheckCircle2, ExternalLink } from "lucide-react";
-import { useTheme, panelStyle } from "./ThemeContext";
+
 import { Eyebrow } from "./Pill";
 
 const SD_CONCEPTS = [
@@ -37,8 +37,7 @@ function estimateCapacity({ dau, reqPerUserPerDay, peakFactor, payloadKb, replic
 }
 
 function CapacityEstimator() {
-  const c = useTheme();
-  const [dau, setDau] = useState("1000000");
+    const [dau, setDau] = useState("1000000");
   const [reqPerUser, setReqPerUser] = useState("20");
   const [peakFactor, setPeakFactor] = useState("3");
   const [payloadKb, setPayloadKb] = useState("2");
@@ -56,29 +55,28 @@ function CapacityEstimator() {
 
   const field = (label, val, set, hint) => (
     <div>
-      <label className="devlab-font-mono text-xs block mb-1" style={{ color: c.muted }}>{label}</label>
+      <label className="font-mono text-xs block mb-1 text-muted">{label}</label>
       <input
         value={val}
         onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ""))}
-        className="devlab-font-mono devlab-input text-sm px-3 py-2 rounded-lg border outline-none w-full"
-        style={{ borderColor: c.border, background: c.bg, color: c.text }}
+        className="font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full border-border bg-main text-textMain"
       />
-      {hint && <p className="devlab-font-mono text-[10px] mt-1" style={{ color: c.muted }}>{hint}</p>}
+      {hint && <p className="font-mono text-[10px] mt-1 text-muted">{hint}</p>}
     </div>
   );
 
   const stat = (label, value) => (
-    <div className="p-3 rounded-lg border" style={{ borderColor: c.border, background: c.bg }}>
-      <div className="devlab-font-mono text-[10px]" style={{ color: c.muted }}>{label}</div>
-      <div className="devlab-font-mono font-bold text-base" style={{ color: c.cyan }}>{value}</div>
+    <div className="p-3 rounded-lg border border-border bg-main">
+      <div className="font-mono text-[10px] text-muted">{label}</div>
+      <div className="font-mono font-bold text-base text-cyan">{value}</div>
     </div>
   );
 
   return (
-    <div className="p-4 rounded-lg border devlab-card-hover" style={panelStyle(c)}>
+    <div className="p-4 rounded-lg border devlab-card-hover glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <Gauge size={16} color={c.cyan} />
-        <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>Back-of-the-envelope estimator</h3>
+        <Gauge size={16} className="text-cyan" />
+        <h3 className="font-sans font-semibold text-textMain">Back-of-the-envelope estimator</h3>
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mb-4">
         {field("daily active users", dau, setDau)}
@@ -100,22 +98,21 @@ function CapacityEstimator() {
 }
 
 export function SystemDesignTab() {
-  const c = useTheme();
-  return (
+    return (
     <div>
       <Eyebrow colorKey="cyan">system-design.md — how the pieces fit together</Eyebrow>
-      <h2 className="devlab-font-sans text-2xl font-bold mb-4" style={{ color: c.text }}>Building blocks of systems at scale.</h2>
+      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Building blocks of systems at scale.</h2>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
         {SD_CONCEPTS.map((s) => {
           const Icon = SD_ICONS[s.icon];
           return (
-            <div key={s.title} className="p-4 rounded-lg border devlab-card-hover" style={panelStyle(c)}>
+            <div key={s.title} className="p-4 rounded-lg border devlab-card-hover glass-panel">
               <div className="flex items-center gap-2 mb-1.5">
-                <Icon size={15} color={c.cyan} />
-                <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.text }}>{s.title}</h3>
+                <Icon size={15} className="text-cyan" />
+                <h3 className="font-sans font-semibold text-sm text-textMain">{s.title}</h3>
               </div>
-              <p className="devlab-font-sans text-xs leading-relaxed" style={{ color: c.muted }}>{s.desc}</p>
+              <p className="font-sans text-xs leading-relaxed text-muted">{s.desc}</p>
             </div>
           );
         })}
@@ -127,8 +124,8 @@ export function SystemDesignTab() {
 
       <div>
         <div className="flex items-center gap-1.5 mb-2">
-          <BookOpen size={15} color={c.cyan} />
-          <h3 className="devlab-font-sans font-semibold text-sm" style={{ color: c.text }}>Further reading</h3>
+          <BookOpen size={15} className="text-cyan" />
+          <h3 className="font-sans font-semibold text-sm text-textMain">Further reading</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {SD_RESOURCES.map((r) => (
@@ -137,14 +134,13 @@ export function SystemDesignTab() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity"
-              style={panelStyle(c)}
+              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity glass-panel"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="devlab-font-sans text-sm font-semibold" style={{ color: c.text }}>{r.title}</span>
-                <ExternalLink size={13} color={c.muted} />
+                <span className="font-sans text-sm font-semibold text-textMain">{r.title}</span>
+                <ExternalLink size={13} className="text-muted" />
               </div>
-              <p className="devlab-font-sans text-xs leading-relaxed" style={{ color: c.muted }}>{r.blurb}</p>
+              <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
             </a>
           ))}
         </div>

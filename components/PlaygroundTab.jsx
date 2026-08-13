@@ -1,29 +1,27 @@
 import { useMemo, useState } from "react";
 import { Sigma, TrendingUp, Hash, GitBranch, Binary } from "lucide-react";
-import { useTheme, panelStyle } from "./ThemeContext";
+
 import { Pill, Eyebrow } from "./Pill";
 import { compileExpr } from "./utils";
 
 function GraphSVG({ points, xMin, xMax, yMin, yMax, color }) {
-  const c = useTheme();
-  const strokeColor = color || c.blue;
+    const strokeColor = color || "rgb(var(--accent-blue))";
   const w = 560, h = 280, pad = 30;
   const sx = (x) => pad + ((x - xMin) / (xMax - xMin)) * (w - 2 * pad);
   const sy = (y) => h - pad - ((y - yMin) / (yMax - yMin)) * (h - 2 * pad);
   const path = points.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(" ");
   const zeroX = sx(0), zeroY = sy(0);
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="rounded-lg" style={{ background: c.bg, border: `1px solid ${c.border}` }}>
-      {zeroX >= pad && zeroX <= w - pad && <line x1={zeroX} y1={pad} x2={zeroX} y2={h - pad} stroke={c.border} strokeWidth="1" />}
-      {zeroY >= pad && zeroY <= h - pad && <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke={c.border} strokeWidth="1" />}
+    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="rounded-lg bg-main border border-border">
+      {zeroX >= pad && zeroX <= w - pad && <line x1={zeroX} y1={pad} x2={zeroX} y2={h - pad} stroke="rgb(var(--color-border))" strokeWidth="1" />}
+      {zeroY >= pad && zeroY <= h - pad && <line x1={pad} y1={zeroY} x2={w - pad} y2={zeroY} stroke="rgb(var(--color-border))" strokeWidth="1" />}
       <path d={path} fill="none" stroke={strokeColor} strokeWidth="2" />
     </svg>
   );
 }
 
 function FunctionGrapher() {
-  const c = useTheme();
-  const [expr, setExpr] = useState("sin(x) * x");
+    const [expr, setExpr] = useState("sin(x) * x");
   const [range, setRange] = useState(10);
   const [error, setError] = useState("");
 
@@ -51,31 +49,30 @@ function FunctionGrapher() {
   const pad = (yMax - yMin) * 0.1 || 1;
 
   return (
-    <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+    <div className="p-4 rounded-lg border glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <Sigma size={16} color={c.blue} />
-        <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>Function grapher</h3>
+        <Sigma size={16} className="text-blue" />
+        <h3 className="font-sans font-semibold text-textMain">Function grapher</h3>
       </div>
       <div className="flex flex-col sm:flex-row gap-2 mb-3">
         <input
           value={expr}
           onChange={(e) => setExpr(e.target.value)}
-          className="devlab-font-mono devlab-input text-sm flex-1 px-3 py-2 rounded-lg border outline-none"
-          style={{ borderColor: c.border, background: c.bg, color: c.text }}
+          className="font-mono  text-sm flex-1 px-3 py-2 rounded-lg border outline-none border-border bg-main text-textMain"
           placeholder="e.g. sin(x)*x, x^2-3*x+2, sqrt(abs(x))"
         />
-        <div className="flex items-center gap-2 devlab-font-mono text-xs" style={{ color: c.muted }}>
+        <div className="flex items-center gap-2 font-mono text-xs text-muted">
           <span>range ±</span>
           <input type="range" min="2" max="30" value={range} onChange={(e) => setRange(Number(e.target.value))} />
           <span>{range}</span>
         </div>
       </div>
       {error ? (
-        <p className="devlab-font-mono text-xs mb-2" style={{ color: c.red }}>{error}</p>
+        <p className="font-mono text-xs mb-2 text-red">{error}</p>
       ) : (
-        <GraphSVG points={points} xMin={-range} xMax={range} yMin={yMin - pad} yMax={yMax + pad} color={c.blue} />
+        <GraphSVG points={points} xMin={-range} xMax={range} yMin={yMin - pad} yMax={yMax + pad} className="text-blue" />
       )}
-      <p className="devlab-font-mono text-[11px] mt-2" style={{ color: c.muted }}>
+      <p className="font-mono text-[11px] mt-2 text-muted">
         supports: + - * / ^ ( ) sin cos tan sqrt abs log exp pow pi e
       </p>
     </div>
@@ -83,8 +80,7 @@ function FunctionGrapher() {
 }
 
 function QuadraticExplorer() {
-  const c = useTheme();
-  const [a, setA] = useState(1);
+    const [a, setA] = useState(1);
   const [b, setB] = useState(0);
   const [cc, setCc] = useState(-4);
 
@@ -113,37 +109,36 @@ function QuadraticExplorer() {
   const pad = (yMax - yMin) * 0.1 || 1;
 
   const slider = (label, val, set, min = -5, max = 5, step = 0.1) => (
-    <div className="flex items-center gap-2 devlab-font-mono text-xs" style={{ color: c.muted }}>
-      <span className="w-3" style={{ color: c.amber }}>{label}</span>
+    <div className="flex items-center gap-2 font-mono text-xs text-muted">
+      <span className="w-3 text-amber">{label}</span>
       <input type="range" min={min} max={max} step={step} value={val} onChange={(e) => set(Number(e.target.value))} className="flex-1" />
-      <span className="w-10 text-right" style={{ color: c.text }}>{val}</span>
+      <span className="w-10 text-right text-textMain">{val}</span>
     </div>
   );
 
   return (
-    <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+    <div className="p-4 rounded-lg border glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <TrendingUp size={16} color={c.blue} />
-        <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>Quadratic explorer — ax² + bx + c</h3>
+        <TrendingUp size={16} className="text-blue" />
+        <h3 className="font-sans font-semibold text-textMain">Quadratic explorer — ax² + bx + c</h3>
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mb-3">
         {slider("a", a, setA)}
         {slider("b", b, setB)}
         {slider("c", cc, setCc, -10, 10)}
       </div>
-      <GraphSVG points={points} xMin={-10} xMax={10} yMin={yMin - pad} yMax={yMax + pad} color={c.amber} />
-      <div className="devlab-font-mono text-xs mt-2 space-y-1" style={{ color: c.muted }}>
-        <p>discriminant: <span style={{ color: c.text }}>{disc.toFixed(2)}</span></p>
-        <p>roots: <span style={{ color: c.text }}>{roots}</span></p>
-        <p>vertex: <span style={{ color: c.text }}>({vertexX.toFixed(2)}, {vertexY.toFixed(2)})</span></p>
+      <GraphSVG points={points} xMin={-10} xMax={10} yMin={yMin - pad} yMax={yMax + pad} className="text-amber" />
+      <div className="font-mono text-xs mt-2 space-y-1 text-muted">
+        <p>discriminant: <span className="text-textMain">{disc.toFixed(2)}</span></p>
+        <p>roots: <span className="text-textMain">{roots}</span></p>
+        <p>vertex: <span className="text-textMain">({vertexX.toFixed(2)}, {vertexY.toFixed(2)})</span></p>
       </div>
     </div>
   );
 }
 
 function NumberTheoryTools() {
-  const c = useTheme();
-  const [primeInput, setPrimeInput] = useState("17");
+    const [primeInput, setPrimeInput] = useState("17");
   const [gcdA, setGcdA] = useState("48");
   const [gcdB, setGcdB] = useState("18");
   const [baseInput, setBaseInput] = useState("42");
@@ -171,52 +166,51 @@ function NumberTheoryTools() {
 
   const field = (label, val, set) => (
     <div className="flex items-center gap-2">
-      <span className="devlab-font-mono text-xs w-16" style={{ color: c.muted }}>{label}</span>
+      <span className="font-mono text-xs w-16 text-muted">{label}</span>
       <input
         value={val}
         onChange={(e) => set(e.target.value.replace(/[^0-9-]/g, ""))}
-        className="devlab-font-mono devlab-input text-sm px-2 py-1 rounded border outline-none w-24"
-        style={{ borderColor: c.border, background: c.bg, color: c.text }}
+        className="font-mono  text-sm px-2 py-1 rounded border outline-none w-24 border-border bg-main text-textMain"
       />
     </div>
   );
 
   return (
     <div className="grid sm:grid-cols-2 gap-4">
-      <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+      <div className="p-4 rounded-lg border glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <Hash size={16} color={c.green} />
-          <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>Prime &amp; factors</h3>
+          <Hash size={16} className="text-green" />
+          <h3 className="font-sans font-semibold text-textMain">Prime &amp; factors</h3>
         </div>
         {field("n =", primeInput, setPrimeInput)}
-        <div className="devlab-font-mono text-sm mt-3 space-y-1">
-          <p style={{ color: isPrime(pNum) ? c.green : c.red }}>{pNum} is {isPrime(pNum) ? "prime" : "not prime"}</p>
-          <p style={{ color: c.muted }}>factors: <span style={{ color: c.text }}>{factorize(pNum).join(" × ") || "—"}</span></p>
+        <div className="font-mono text-sm mt-3 space-y-1">
+          <p className={isPrime(pNum) ? "text-green" : "text-red"}>{pNum} is {isPrime(pNum) ? "prime" : "not prime"}</p>
+          <p className="text-muted">factors: <span className="text-textMain">{factorize(pNum).join(" × ") || "—"}</span></p>
         </div>
       </div>
 
-      <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+      <div className="p-4 rounded-lg border glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <GitBranch size={16} color={c.amber} />
-          <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>GCD / LCM</h3>
+          <GitBranch size={16} className="text-amber" />
+          <h3 className="font-sans font-semibold text-textMain">GCD / LCM</h3>
         </div>
         <div className="flex gap-4">{field("a =", gcdA, setGcdA)}{field("b =", gcdB, setGcdB)}</div>
-        <div className="devlab-font-mono text-sm mt-3 space-y-1" style={{ color: c.muted }}>
-          <p>gcd: <span style={{ color: c.text }}>{g}</span></p>
-          <p>lcm: <span style={{ color: c.text }}>{lcm}</span></p>
+        <div className="font-mono text-sm mt-3 space-y-1 text-muted">
+          <p>gcd: <span className="text-textMain">{g}</span></p>
+          <p>lcm: <span className="text-textMain">{lcm}</span></p>
         </div>
       </div>
 
-      <div className="p-4 rounded-lg border sm:col-span-2" style={panelStyle(c)}>
+      <div className="p-4 rounded-lg border sm:col-span-2 glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <Binary size={16} color={c.blue} />
-          <h3 className="devlab-font-sans font-semibold" style={{ color: c.text }}>Base converter (from decimal)</h3>
+          <Binary size={16} className="text-blue" />
+          <h3 className="font-sans font-semibold text-textMain">Base converter (from decimal)</h3>
         </div>
         {field("dec =", baseInput, setBaseInput)}
-        <div className="grid grid-cols-3 gap-3 mt-3 devlab-font-mono text-sm">
-          <p style={{ color: c.muted }}>bin: <span style={{ color: c.text }}>{bNum.toString(2) || "0"}</span></p>
-          <p style={{ color: c.muted }}>oct: <span style={{ color: c.text }}>{bNum.toString(8) || "0"}</span></p>
-          <p style={{ color: c.muted }}>hex: <span style={{ color: c.text }}>{bNum.toString(16) || "0"}</span></p>
+        <div className="grid grid-cols-3 gap-3 mt-3 font-mono text-sm">
+          <p className="text-muted">bin: <span className="text-textMain">{bNum.toString(2) || "0"}</span></p>
+          <p className="text-muted">oct: <span className="text-textMain">{bNum.toString(8) || "0"}</span></p>
+          <p className="text-muted">hex: <span className="text-textMain">{bNum.toString(16) || "0"}</span></p>
         </div>
       </div>
     </div>
@@ -224,12 +218,11 @@ function NumberTheoryTools() {
 }
 
 export function PlaygroundTab() {
-  const c = useTheme();
-  const [tool, setTool] = useState("grapher");
+    const [tool, setTool] = useState("grapher");
   return (
     <div>
       <Eyebrow colorKey="blue">playground.js — numbers you can push on</Eyebrow>
-      <h2 className="devlab-font-sans text-2xl font-bold mb-4" style={{ color: c.text }}>Play with the math.</h2>
+      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Play with the math.</h2>
       <div className="flex flex-wrap gap-2 mb-5">
         <Pill active={tool === "grapher"} onClick={() => setTool("grapher")} colorKey="blue">Function grapher</Pill>
         <Pill active={tool === "quadratic"} onClick={() => setTool("quadratic")} colorKey="amber">Quadratic explorer</Pill>

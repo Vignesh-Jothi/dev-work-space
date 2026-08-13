@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, XCircle, Lightbulb, Play, RotateCcw, Copy, Check, ChevronRight, Sparkles } from "lucide-react";
-import { useTheme, panelStyle } from "./ThemeContext";
+
 import { Pill, Eyebrow } from "./Pill";
 
 const LANGS = [
@@ -182,8 +182,7 @@ function runJsTests(code, tests) {
 }
 
 export function DsaTab({ solved, setSolved }) {
-  const c = useTheme();
-  const diffColor = { Easy: c.green, Medium: c.amber, Hard: c.red };
+    const diffClass = { Easy: "text-green", Medium: "text-amber", Hard: "text-red" };
   const [lang, setLang] = useState("javascript");
   const [topic, setTopic] = useState("All");
   const [difficulty, setDifficulty] = useState("All");
@@ -229,7 +228,7 @@ export function DsaTab({ solved, setSolved }) {
   return (
     <div>
       <Eyebrow colorKey="green">dsa.{LANGS.find((l) => l.id === lang).ext} — practice, in your language</Eyebrow>
-      <h2 className="devlab-font-sans text-2xl font-bold mb-4" style={{ color: c.text }}>
+      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">
         DSA practice, {solved.size}/{QUESTIONS.length} solved
       </h2>
 
@@ -249,8 +248,7 @@ export function DsaTab({ solved, setSolved }) {
         ))}
         <button
           onClick={pickRandom}
-          className="devlab-font-mono text-xs px-3 py-1.5 rounded-full border ml-auto flex items-center gap-1.5"
-          style={{ borderColor: c.border, color: c.text, background: c.raised }}
+          className="font-mono text-xs px-3 py-1.5 rounded-full border border-border ml-auto flex items-center gap-1.5 text-textMain bg-raised hover:bg-main transition-colors"
         >
           <Sparkles size={13} /> New question
         </button>
@@ -258,33 +256,33 @@ export function DsaTab({ solved, setSolved }) {
 
       <div className="grid lg:grid-cols-2 gap-4">
         {/* question panel */}
-        <div className="p-4 rounded-lg border" style={panelStyle(c)}>
+        <div className="p-4 rounded-lg border glass-panel">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="devlab-font-sans font-bold text-lg" style={{ color: c.text }}>{q.title}</h3>
-            {solved.has(q.id) && <CheckCircle2 size={18} color={c.green} />}
+            <h3 className="font-sans font-bold text-lg text-textMain">{q.title}</h3>
+            {solved.has(q.id) && <CheckCircle2 size={18} className="text-green" />}
           </div>
           <div className="flex gap-2 mb-3">
-            <span className="devlab-font-mono text-[11px] px-2 py-0.5 rounded" style={{ color: diffColor[q.difficulty], background: diffColor[q.difficulty] + "1A" }}>{q.difficulty}</span>
-            <span className="devlab-font-mono text-[11px] px-2 py-0.5 rounded" style={{ color: c.muted, background: c.border + "55" }}>{q.topic}</span>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ color: diffColor[q.difficulty], background: diffColor[q.difficulty] + "1A" }}>{q.difficulty}</span>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded text-muted bg-border/30">{q.topic}</span>
           </div>
-          <p className="devlab-font-sans text-sm leading-relaxed mb-3" style={{ color: c.text }}>{q.description}</p>
+          <p className="font-sans text-sm leading-relaxed mb-3 text-textMain">{q.description}</p>
           {q.examples.map((ex, i) => (
-            <div key={i} className="devlab-font-mono text-xs mb-2 p-2 rounded" style={{ background: c.bg, color: c.muted }}>
-              <div>in: <span style={{ color: c.text }}>{ex.in}</span></div>
-              <div>out: <span style={{ color: c.text }}>{ex.out}</span></div>
+            <div key={i} className="font-mono text-xs mb-2 p-2 rounded bg-main text-muted">
+              <div>in: <span className="text-textMain">{ex.in}</span></div>
+              <div>out: <span className="text-textMain">{ex.out}</span></div>
             </div>
           ))}
 
           <div className="mt-4">
             <div className="flex items-center gap-1.5 mb-2">
-              <Lightbulb size={14} color={c.amber} />
-              <span className="devlab-font-mono text-xs" style={{ color: c.amber }}>hints</span>
+              <Lightbulb size={14} className="text-amber" />
+              <span className="font-mono text-xs text-amber">hints</span>
             </div>
             {q.hints.slice(0, hintsShown).map((h, i) => (
-              <p key={i} className="devlab-font-sans text-sm mb-1.5" style={{ color: c.muted }}>{i + 1}. {h}</p>
+              <p key={i} className="font-sans text-sm mb-1.5 text-muted">{i + 1}. {h}</p>
             ))}
             {hintsShown < q.hints.length && (
-              <button onClick={() => setHintsShown(hintsShown + 1)} className="devlab-font-mono text-xs flex items-center gap-1" style={{ color: c.blue }}>
+              <button onClick={() => setHintsShown(hintsShown + 1)} className="font-mono text-xs flex items-center gap-1 text-blue">
                 reveal hint {hintsShown + 1}/{q.hints.length} <ChevronRight size={13} />
               </button>
             )}
@@ -292,17 +290,16 @@ export function DsaTab({ solved, setSolved }) {
         </div>
 
         {/* editor panel */}
-        <div className="p-4 rounded-lg border flex flex-col" style={panelStyle(c)}>
+        <div className="p-4 rounded-lg border flex flex-col glass-panel">
           <div className="flex items-center justify-between mb-2">
-            <span className="devlab-font-mono text-xs" style={{ color: c.muted }}>solve.{LANGS.find((l) => l.id === lang).ext}</span>
+            <span className="font-mono text-xs text-muted">solve.{LANGS.find((l) => l.id === lang).ext}</span>
             <div className="flex gap-2">
-              <button onClick={copyCode} className="devlab-font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border" style={{ borderColor: c.border, color: c.muted }}>
+              <button onClick={copyCode} className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted">
                 {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "copied" : "copy"}
               </button>
               <button
                 onClick={() => setCode({ ...code, [codeKey]: q.sig[lang] })}
-                className="devlab-font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border"
-                style={{ borderColor: c.border, color: c.muted }}
+                className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted hover:bg-raised transition-colors"
               >
                 <RotateCcw size={12} /> reset
               </button>
@@ -312,28 +309,26 @@ export function DsaTab({ solved, setSolved }) {
             spellCheck={false}
             value={editorValue}
             onChange={(e) => setCode({ ...code, [codeKey]: e.target.value })}
-            className="devlab-font-mono devlab-input text-sm rounded-lg p-3 outline-none resize-none flex-1 min-h-[220px]"
-            style={{ background: c.bg, color: c.text, border: `1px solid ${c.border}` }}
+            className="font-mono text-sm rounded-lg p-4 outline-none resize-none flex-1 min-h-[220px] bg-main text-textMain border border-border"
           />
           {lang === "javascript" ? (
             <button
               onClick={handleRun}
-              className="devlab-font-mono text-sm mt-3 flex items-center justify-center gap-2 py-2 rounded-lg font-semibold"
-              style={{ background: c.green, color: c.bg }}
+              className="font-sans text-sm mt-3 px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 bg-green text-main font-bold hover:opacity-90 active:scale-95 transition-all"
             >
               <Play size={14} /> Run tests
             </button>
           ) : (
-            <p className="devlab-font-mono text-[11px] mt-3" style={{ color: c.muted }}>
+            <p className="font-mono text-[11px] mt-3 text-muted">
               In-browser execution only runs JavaScript here — copy this starter into your local {LANGS.find((l) => l.id === lang).label} environment to run it, or switch the language tab to JavaScript to test live.
             </p>
           )}
 
           {runResult && (
-            <div className="mt-3 devlab-font-mono text-xs space-y-1.5 max-h-40 overflow-auto">
-              {runResult.compileError && <p style={{ color: c.red }}>✗ {runResult.compileError}</p>}
+            <div className="mt-3 font-mono text-xs space-y-1.5 max-h-40 overflow-auto">
+              {runResult.compileError && <p className="text-red">✗ {runResult.compileError}</p>}
               {runResult.results.map((r, i) => (
-                <div key={i} className="flex items-start gap-1.5" style={{ color: r.pass ? c.green : c.red }}>
+                <div key={i} className={`flex items-start gap-1.5 ${r.pass ? "text-green" : "text-red"}`}>
                   {r.pass ? <CheckCircle2 size={13} className="mt-0.5 shrink-0" /> : <XCircle size={13} className="mt-0.5 shrink-0" />}
                   <span>
                     args {JSON.stringify(r.args)} → {r.error ? `error: ${r.error}` : JSON.stringify(r.actual)}
@@ -342,7 +337,7 @@ export function DsaTab({ solved, setSolved }) {
                 </div>
               ))}
               {!runResult.compileError && runResult.results.every((r) => r.pass) && (
-                <p style={{ color: c.green }} className="font-bold">All tests passed ✓ marked as solved.</p>
+                <p className="text-green font-bold">All tests passed ✓ marked as solved.</p>
               )}
             </div>
           )}

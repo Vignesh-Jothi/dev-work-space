@@ -1,3 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme - Clean and Crisp */
+    --bg-main: 248 250 252; /* #F8FAFC (slate-50) */
+    --bg-panel: 255 255 255; /* #FFFFFF */
+    --bg-raised: 241 245 249; /* slate-100 */
+    --color-border: 226 232 240; /* slate-200 */
+    
+    --text-main: 15 23 42; /* slate-900 */
+    --text-muted: 100 116 139; /* slate-500 */
+    
+    /* Vibrant Accents */
+    --accent-amber: 217 119 6; /* amber-600 */
+    --accent-blue: 37 99 235; /* blue-600 */
+    --accent-green: 22 163 74; /* green-600 */
+    --accent-red: 220 38 38; /* red-600 */
+    --accent-purple: 147 51 234; /* purple-600 */
+    --accent-cyan: 8 145 178; /* cyan-600 */
+  }
+
+  .dark {
+    /* Dark Theme - Premium Deep Slate */
+    --bg-main: 15 23 42; /* #0F172A (slate-900) */
+    --bg-panel: 30 41 59; /* #1E293B (slate-800) */
+    --bg-raised: 51 65 85; /* #334155 (slate-700) */
+    --color-border: 51 65 85; /* slate-700 */
+    
+    --text-main: 248 250 252; /* slate-50 */
+    --text-muted: 148 163 184; /* slate-400 */
+    
+    /* Luminous Accents */
+    --accent-amber: 251 191 36; /* amber-400 */
+    --accent-blue: 96 165 250; /* blue-400 */
+    --accent-green: 74 222 128; /* green-400 */
+    --accent-red: 248 113 113; /* red-400 */
+    --accent-purple: 192 132 252; /* purple-400 */
+    --accent-cyan: 34 211 238; /* cyan-400 */
+  }
+
+  body {
+    @apply bg-main text-main font-sans antialiased selection:bg-blue/30;
+  }
+}
+
+@layer utilities {
+  .devlab-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .devlab-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted/30 rounded-full hover:bg-muted/50 transition-colors;
+  }
+  .devlab-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .glass-panel {
+    @apply bg-panel/70 backdrop-blur-md border border-border shadow-sm;
+  }
+  
+  .glass-header {
+    @apply bg-main/80 backdrop-blur-lg border-b border-border;
+  }
+}

@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { useTheme, panelStyle } from "./ThemeContext";
 import { Pill, Eyebrow } from "./Pill";
 
 const FEED = [
@@ -20,7 +19,6 @@ const FEED = [
 const TAGS = ["All", ...Array.from(new Set(FEED.map((f) => f.tag)))];
 
 export function LearnTab() {
-  const c = useTheme();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("All");
   const [kind, setKind] = useState("all");
@@ -37,19 +35,18 @@ export function LearnTab() {
   return (
     <div>
       <Eyebrow colorKey="amber">learn.md — curated signal from the web</Eyebrow>
-      <h2 className="devlab-font-sans text-2xl font-bold mb-4" style={{ color: c.text }}>
-        What to pick up. What to put down.
+      <h2 className="font-sans text-3xl font-bold mb-6 text-textMain tracking-tight">
+        What to pick up.<br/>What to put down.
       </h2>
 
-      <div className="flex flex-col sm:flex-row gap-3 mb-4">
-        <div className="flex items-center gap-2 flex-1 px-3 py-2 rounded-lg border" style={panelStyle(c)}>
-          <Search size={15} color={c.muted} />
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="flex items-center gap-2 flex-1 px-4 py-2.5 rounded-xl border border-border bg-panel shadow-sm focus-within:ring-2 focus-within:ring-blue/30 focus-within:border-blue/50 transition-all">
+          <Search size={16} className="text-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topics..."
-            className="devlab-font-sans devlab-input bg-transparent outline-none text-sm flex-1"
-            style={{ color: c.text }}
+            className="font-sans bg-transparent outline-none text-sm flex-1 text-textMain placeholder:text-muted/60"
           />
         </div>
         <div className="flex gap-2">
@@ -59,31 +56,36 @@ export function LearnTab() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-8">
         {TAGS.map((t) => (
           <Pill key={t} active={tag === t} onClick={() => setTag(t)} colorKey="blue">{t}</Pill>
         ))}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 gap-5">
         {filtered.map((f) => {
           const learn = f.type === "learn";
-          const color = learn ? c.green : c.red;
+          const badgeClass = learn ? "bg-green/10 text-green border-green/20" : "bg-red/10 text-red border-red/20";
+          
           return (
-            <div key={f.id} className="p-4 rounded-lg border devlab-card-hover" style={panelStyle(c)}>
-              <div className="flex items-center justify-between mb-2">
-                <span className="devlab-font-mono text-[11px] px-2 py-0.5 rounded" style={{ color, background: color + "1A" }}>
+            <div key={f.id} className="p-5 rounded-2xl border border-border bg-panel shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div className="flex items-center justify-between mb-3">
+                <span className={`font-mono text-[10px] font-semibold px-2 py-1 rounded-md border ${badgeClass}`}>
                   {learn ? "LEARN" : "UNLEARN"}
                 </span>
-                <span className="devlab-font-mono text-[11px]" style={{ color: c.muted }}>{f.tag}</span>
+                <span className="font-mono text-[11px] text-muted">{f.tag}</span>
               </div>
-              <h3 className="devlab-font-sans font-semibold mb-1.5" style={{ color: c.text }}>{f.title}</h3>
-              <p className="devlab-font-sans text-sm leading-relaxed" style={{ color: c.muted }}>{f.blurb}</p>
+              <h3 className="font-sans font-semibold mb-2 text-textMain group-hover:text-blue transition-colors">
+                {f.title}
+              </h3>
+              <p className="font-sans text-sm leading-relaxed text-muted">
+                {f.blurb}
+              </p>
             </div>
           );
         })}
         {filtered.length === 0 && (
-          <p className="devlab-font-sans text-sm col-span-2" style={{ color: c.muted }}>
+          <p className="font-sans text-sm col-span-2 text-muted text-center py-10 bg-raised rounded-xl border border-border border-dashed">
             Nothing matches that filter yet — try a different tag or search term.
           </p>
         )}
