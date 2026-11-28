@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-export const ThemeCtx = createContext({ mode: "dark", toggle: () => {} });
+export const ThemeCtx = createContext({ mode: "light", toggle: () => {} });
 export const useTheme = () => useContext(ThemeCtx);
 
 export function ThemeProvider({ children }) {
-  const [mode, setMode] = useState("dark");
+  const [mode, setMode] = useState("light");
 
   useEffect(() => {
     (async () => {
@@ -12,6 +12,8 @@ export function ThemeProvider({ children }) {
         const res = await window.storage?.get("theme-mode");
         if (res?.value === "light" || res?.value === "dark") {
           setMode(res.value);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          setMode("dark");
         }
       } catch (e) {
         // Fallback to media query if no saved preference
@@ -49,7 +51,7 @@ export function ThemeProvider({ children }) {
 // Deprecated in favor of Tailwind classes, keeping empty string for compatibility if used directly
 export const FONT_STYLE = "";
 
-// Deprecated, use glass-panel utility class
+// Deprecated, use sheet utility class
 export function panelStyle() {
   return {};
 }

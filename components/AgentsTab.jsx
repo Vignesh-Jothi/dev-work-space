@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { BookOpen, CheckCircle2, XCircle, FileText, ListChecks, Bot, ExternalLink, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 
-import { Eyebrow } from "./Pill";
+import { PageTitle, SectionTitle, ReadingList, TermList } from "./Pill";
 
 const AGENT_STATS = [
-  { label: "repos using it", value: "60,000+" },
-  { label: "tools that read it", value: "30+" },
-  { label: "hard size cap", value: "32 KiB" },
+  { label: "open-source repos using it", value: "60k+", url: "https://agents.md/" },
+  { label: "tools listed on agents.md", value: "20+", url: "https://agents.md/" },
+  // shortcut: from Codex's project_doc_max_bytes default, not re-verified; link a source when confirmed
+  { label: "Codex default size cap", value: "32 KiB" },
   { label: "recommended length", value: "<150 lines" },
 ];
 
@@ -110,133 +111,98 @@ export function AgentsTab() {
     setTimeout(() => setCopied(false), 1500);
   };
 
-  const inputCls = "font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full";
+  const inputCls = "font-mono  text-sm px-3 py-2 rounded border outline-none w-full";
   const inputStyle = "border-border bg-main text-textMain";
-  const fieldLabel = (t) => <label className="font-mono text-xs block mb-1 text-muted">{t}</label>;
+  const fieldLabel = (t) => <span className="text-sm block mb-1 text-muted">{t}</span>;
 
   return (
     <div>
-      <Eyebrow colorKey="purple">agents.md — briefing your AI agent</Eyebrow>
-      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Write context files agents actually use.</h2>
+      <PageTitle>Write context files agents actually use</PageTitle>
 
-      {/* stats strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 mb-12">
         {AGENT_STATS.map((s) => (
-          <div key={s.label} className="p-3 rounded-lg border text-center glass-panel">
-            <div className="font-mono font-bold text-lg text-purple">{s.value}</div>
-            <div className="font-mono text-[10px] mt-0.5 text-muted">{s.label}</div>
+          <div key={s.label} className="pl-4 border-l border-border">
+            <dt className="text-sm text-muted">{s.label}</dt>
+            <dd className="text-2xl font-medium mt-1 text-textMain tabular-nums">{s.value}</dd>
+            {s.url && (
+              <dd>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-sm text-ink underline-offset-4 hover:underline">
+                  Source
+                </a>
+              </dd>
+            )}
           </div>
         ))}
-      </div>
+      </dl>
 
-      {/* do / don't */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-6">
-        <div className="p-4 rounded-lg border glass-panel">
-          <div className="flex items-center gap-1.5 mb-2">
-            <CheckCircle2 size={15} className="text-green" />
-            <h3 className="font-sans font-semibold text-sm text-green">Do</h3>
-          </div>
-          <ul className="space-y-2">
+      <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8 mb-12">
+        <section>
+          <SectionTitle>Do</SectionTitle>
+          <ul className="list-disc pl-5 space-y-2 marker:text-muted">
             {AGENT_DOS.map((d, i) => (
-              <li key={i} className="font-sans text-sm leading-relaxed text-muted">· {d}</li>
+              <li key={i} className="text-sm leading-6 text-textMain">{d}</li>
             ))}
           </ul>
-        </div>
-        <div className="p-4 rounded-lg border glass-panel">
-          <div className="flex items-center gap-1.5 mb-2">
-            <XCircle size={15} className="text-red" />
-            <h3 className="font-sans font-semibold text-sm text-red">Don't</h3>
-          </div>
-          <ul className="space-y-2">
+        </section>
+        <section>
+          <SectionTitle className="text-accent">Don&apos;t</SectionTitle>
+          <ul className="list-disc pl-5 space-y-2 marker:text-accent">
             {AGENT_DONTS.map((d, i) => (
-              <li key={i} className="font-sans text-sm leading-relaxed text-muted">· {d}</li>
+              <li key={i} className="text-sm leading-6 text-textMain">{d}</li>
             ))}
           </ul>
-        </div>
+        </section>
       </div>
 
-      {/* section reference */}
-      <div className="mb-6">
-        <div className="flex items-center gap-1.5 mb-2">
-          <ListChecks size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">What goes in each section</h3>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-2">
-          {AGENT_SECTIONS.map((s) => (
-            <div key={s.name} className="p-3 rounded-lg border glass-panel">
-              <div className="font-mono text-xs font-semibold mb-1 text-purple">{s.name}</div>
-              <div className="font-sans text-xs leading-relaxed text-muted">{s.desc}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <section className="mb-12">
+        <SectionTitle>What goes in each section</SectionTitle>
+        <TermList mono items={AGENT_SECTIONS.map((s) => ({ term: `## ${s.name}`, desc: s.desc }))} />
+      </section>
 
       {/* builder */}
       <div className="mb-6">
-        <div className="flex items-center gap-1.5 mb-2">
-          <FileText size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">Build your own</h3>
-        </div>
+        <SectionTitle>Build your own</SectionTitle>
         <div className="grid lg:grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg border space-y-3 glass-panel">
+          <div className="p-5 rounded-md space-y-3 sheet">
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("project name")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></div>
-              <div>{fieldLabel("stack")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></div>
+              <label className="block">{fieldLabel("Project name")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></label>
+              <label className="block">{fieldLabel("Stack")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></label>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("install")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.install} onChange={set("install")} /></div>
-              <div>{fieldLabel("dev")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.dev} onChange={set("dev")} /></div>
-              <div>{fieldLabel("build")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.build} onChange={set("build")} /></div>
-              <div>{fieldLabel("test")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.test} onChange={set("test")} /></div>
+              <label className="block">{fieldLabel("Install")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.install} onChange={set("install")} /></label>
+              <label className="block">{fieldLabel("Dev")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.dev} onChange={set("dev")} /></label>
+              <label className="block">{fieldLabel("Build")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.build} onChange={set("build")} /></label>
+              <label className="block">{fieldLabel("Test")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.test} onChange={set("test")} /></label>
+              <label className="block">{fieldLabel("Lint")}<input className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.lint} onChange={set("lint")} /></label>
             </div>
-            <div>{fieldLabel("always do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.always} onChange={set("always")} /></div>
-            <div>{fieldLabel("ask first (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.askFirst} onChange={set("askFirst")} /></div>
-            <div>{fieldLabel("never do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.never} onChange={set("never")} /></div>
-            <div>{fieldLabel("code style")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.codeStyle} onChange={set("codeStyle")} /></div>
-            <div>{fieldLabel("testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></div>
+            <label className="block">{fieldLabel("Always do, one per line")}<textarea rows={4} className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.always} onChange={set("always")} /></label>
+            <label className="block">{fieldLabel("Ask first, one per line")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.askFirst} onChange={set("askFirst")} /></label>
+            <label className="block">{fieldLabel("Never do, one per line")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.never} onChange={set("never")} /></label>
+            <label className="block">{fieldLabel("Code style")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.codeStyle} onChange={set("codeStyle")} /></label>
+            <label className="block">{fieldLabel("Testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></label>
           </div>
 
-          <div className="p-4 rounded-lg border flex flex-col glass-panel">
+          <div className="p-5 rounded-md flex flex-col sheet">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-xs text-muted">AGENTS.md preview</span>
-              <button onClick={copyMd} className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted">
-                {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "copied" : "copy"}
+              <span className="font-mono text-sm text-textMain">AGENTS.md</span>
+              <button onClick={copyMd} className="text-sm flex items-center gap-1.5 px-2 h-7 rounded text-muted hover:text-textMain hover:bg-raised transition-colors">
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
               </button>
             </div>
-            <pre className="font-mono text-xs rounded-lg p-3 overflow-auto flex-1 whitespace-pre-wrap bg-main text-textMain border border-border">
+            <pre className="font-mono text-sm leading-5 rounded p-4 overflow-auto flex-1 whitespace-pre-wrap bg-main text-textMain border border-border">
               {md}
             </pre>
-            <p className={`font-mono text-[11px] mt-2 ${lineCount > 150 ? "text-red" : "text-muted"}`}>
-              {lineCount} lines · {byteSize} bytes {lineCount > 150 ? "— trim toward 150 lines" : "· within the recommended range"}
+            <p className={`text-sm mt-3 ${lineCount > 150 || byteSize > 32768 ? "text-red" : "text-muted"}`}>
+              {lineCount} lines, {byteSize.toLocaleString()} bytes. {byteSize > 32768 ? "Over Codex's 32 KiB default, so it will be cut off." : lineCount > 150 ? "Trim it toward 150 lines." : "Within the recommended length."}
             </p>
           </div>
         </div>
       </div>
 
-      {/* resources */}
-      <div>
-        <div className="flex items-center gap-1.5 mb-2">
-          <Bot size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">Further reading</h3>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {AGENT_RESOURCES.map((r) => (
-            <a
-              key={r.url}
-              href={r.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity glass-panel"
-            >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-sans text-sm font-semibold text-textMain">{r.title}</span>
-                <ExternalLink size={13} className="text-muted" />
-              </div>
-              <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
-            </a>
-          ))}
-        </div>
-      </div>
+      <section>
+        <SectionTitle>Further reading</SectionTitle>
+        <ReadingList items={AGENT_RESOURCES} />
+      </section>
     </div>
   );
 }

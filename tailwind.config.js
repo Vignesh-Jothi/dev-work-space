@@ -9,8 +9,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Fira Code"', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         main: 'rgb(var(--bg-main) / <alpha-value>)',
@@ -19,20 +19,18 @@ export default {
         border: 'rgb(var(--color-border) / <alpha-value>)',
         textMain: 'rgb(var(--text-main) / <alpha-value>)',
         muted: 'rgb(var(--text-muted) / <alpha-value>)',
-        
-        amber: 'rgb(var(--accent-amber) / <alpha-value>)',
-        blue: 'rgb(var(--accent-blue) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        red: 'rgb(var(--accent) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
         green: 'rgb(var(--accent-green) / <alpha-value>)',
-        red: 'rgb(var(--accent-red) / <alpha-value>)',
-        purple: 'rgb(var(--accent-purple) / <alpha-value>)',
-        cyan: 'rgb(var(--accent-cyan) / <alpha-value>)',
+        ochre: 'rgb(var(--accent-ochre) / <alpha-value>)',
       },
       animation: {
-        'fade-in-up': 'fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in-up': 'fadeInUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
       keyframes: {
         fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         }
       }
