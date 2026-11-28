@@ -61,22 +61,22 @@ function CapacityEstimator() {
         onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ""))}
         className="font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full border-border bg-main text-textMain"
       />
-      {hint && <p className="font-mono text-[10px] mt-1 text-muted">{hint}</p>}
+      {hint && <p className="font-mono text-xs mt-1 text-muted">{hint}</p>}
     </div>
   );
 
   const stat = (label, value) => (
-    <div className="p-3 rounded-lg border border-border bg-main">
-      <div className="font-mono text-[10px] text-muted">{label}</div>
-      <div className="font-mono font-bold text-base text-cyan">{value}</div>
+    <div className="p-3 rounded-lg bg-main">
+      <div className="font-mono text-xs text-muted">{label}</div>
+      <div className="font-mono font-medium text-base text-textMain tabular-nums">{value}</div>
     </div>
   );
 
   return (
-    <div className="p-4 rounded-lg border devlab-card-hover glass-panel">
+    <div className="p-4 rounded-xl border devlab-card-hover glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <Gauge size={16} className="text-cyan" />
-        <h3 className="font-sans font-semibold text-textMain">Back-of-the-envelope estimator</h3>
+        <Gauge size={16} className="text-muted" />
+        <h3 className="font-sans font-medium text-textMain">Back-of-the-envelope estimator</h3>
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mb-4">
         {field("daily active users", dau, setDau)}
@@ -100,17 +100,17 @@ function CapacityEstimator() {
 export function SystemDesignTab() {
     return (
     <div>
-      <Eyebrow colorKey="cyan">system-design.md — how the pieces fit together</Eyebrow>
-      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Building blocks of systems at scale.</h2>
+      <Eyebrow>system-design.md — how the pieces fit together</Eyebrow>
+      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Building blocks of systems at scale</h2>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
         {SD_CONCEPTS.map((s) => {
           const Icon = SD_ICONS[s.icon];
           return (
-            <div key={s.title} className="p-4 rounded-lg border devlab-card-hover glass-panel">
+            <div key={s.title} className="p-4 rounded-xl border devlab-card-hover glass-panel">
               <div className="flex items-center gap-2 mb-1.5">
-                <Icon size={15} className="text-cyan" />
-                <h3 className="font-sans font-semibold text-sm text-textMain">{s.title}</h3>
+                <Icon size={16} className="text-muted" />
+                <h3 className="font-sans font-medium text-sm text-textMain">{s.title}</h3>
               </div>
               <p className="font-sans text-xs leading-relaxed text-muted">{s.desc}</p>
             </div>
@@ -124,8 +124,8 @@ export function SystemDesignTab() {
 
       <div>
         <div className="flex items-center gap-1.5 mb-2">
-          <BookOpen size={15} className="text-cyan" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">Further reading</h3>
+          <BookOpen size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-sm text-textMain">Further reading</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {SD_RESOURCES.map((r) => (
@@ -134,11 +134,11 @@ export function SystemDesignTab() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity glass-panel"
+              className="p-3 rounded-xl border block devlab-card-hover glass-panel"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-sans text-sm font-semibold text-textMain">{r.title}</span>
-                <ExternalLink size={13} className="text-muted" />
+                <span className="font-sans text-sm font-medium text-textMain">{r.title}</span>
+                <ExternalLink size={14} className="text-muted" />
               </div>
               <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
             </a>

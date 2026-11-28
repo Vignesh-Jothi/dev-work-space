@@ -34,48 +34,49 @@ export function LearnTab() {
 
   return (
     <div>
-      <Eyebrow colorKey="amber">learn.md — curated signal from the web</Eyebrow>
-      <h2 className="font-sans text-3xl font-bold mb-6 text-textMain tracking-tight">
-        What to pick up.<br/>What to put down.
+      <Eyebrow>learn.md — curated signal from the web</Eyebrow>
+      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
+        What to pick up<br/>What to put down
       </h2>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="flex items-center gap-2 flex-1 px-4 py-2.5 rounded-xl border border-border bg-panel shadow-sm focus-within:ring-2 focus-within:ring-blue/30 focus-within:border-blue/50 transition-all">
+        <div className="flex items-center gap-2 flex-1 px-3 h-9 rounded-lg border border-border bg-panel focus-within:border-textMain/30 transition-colors">
           <Search size={16} className="text-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search topics..."
+            placeholder="Search" aria-label="Search notes"
             className="font-sans bg-transparent outline-none text-sm flex-1 text-textMain placeholder:text-muted/60"
           />
         </div>
         <div className="flex gap-2">
-          <Pill active={kind === "all"} onClick={() => setKind("all")} colorKey="muted">All</Pill>
-          <Pill active={kind === "learn"} onClick={() => setKind("learn")} colorKey="green">Learn</Pill>
-          <Pill active={kind === "unlearn"} onClick={() => setKind("unlearn")} colorKey="red">Unlearn</Pill>
+          <Pill active={kind === "all"} onClick={() => setKind("all")}>All</Pill>
+          <Pill active={kind === "learn"} onClick={() => setKind("learn")}>Learn</Pill>
+          <Pill active={kind === "unlearn"} onClick={() => setKind("unlearn")}>Unlearn</Pill>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-8">
         {TAGS.map((t) => (
-          <Pill key={t} active={tag === t} onClick={() => setTag(t)} colorKey="blue">{t}</Pill>
+          <Pill key={t} active={tag === t} onClick={() => setTag(t)}>{t}</Pill>
         ))}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid sm:grid-cols-2 gap-4">
         {filtered.map((f) => {
           const learn = f.type === "learn";
-          const badgeClass = learn ? "bg-green/10 text-green border-green/20" : "bg-red/10 text-red border-red/20";
+          const dotClass = learn ? "bg-green" : "bg-red";
           
           return (
-            <div key={f.id} className="p-5 rounded-2xl border border-border bg-panel shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+            <div key={f.id} className="p-5 rounded-xl border glass-panel devlab-card-hover">
               <div className="flex items-center justify-between mb-3">
-                <span className={`font-mono text-[10px] font-semibold px-2 py-1 rounded-md border ${badgeClass}`}>
-                  {learn ? "LEARN" : "UNLEARN"}
+                <span className="flex items-center gap-2 font-mono text-xs text-muted">
+                  <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                  {learn ? "learn" : "unlearn"}
                 </span>
                 <span className="font-mono text-[11px] text-muted">{f.tag}</span>
               </div>
-              <h3 className="font-sans font-semibold mb-2 text-textMain group-hover:text-blue transition-colors">
+              <h3 className="font-sans font-medium mb-2 text-textMain">
                 {f.title}
               </h3>
               <p className="font-sans text-sm leading-relaxed text-muted">
@@ -85,7 +86,7 @@ export function LearnTab() {
           );
         })}
         {filtered.length === 0 && (
-          <p className="font-sans text-sm col-span-2 text-muted text-center py-10 bg-raised rounded-xl border border-border border-dashed">
+          <p className="font-sans text-sm col-span-2 text-muted text-center py-10 rounded-xl border border-border border-dashed">
             Nothing matches that filter yet — try a different tag or search term.
           </p>
         )}

@@ -5,7 +5,7 @@ import { Pill, Eyebrow } from "./Pill";
 import { compileExpr } from "./utils";
 
 function GraphSVG({ points, xMin, xMax, yMin, yMax, color }) {
-    const strokeColor = color || "rgb(var(--accent-blue))";
+    const strokeColor = color || "rgb(var(--accent-amber))";
   const w = 560, h = 280, pad = 30;
   const sx = (x) => pad + ((x - xMin) / (xMax - xMin)) * (w - 2 * pad);
   const sy = (y) => h - pad - ((y - yMin) / (yMax - yMin)) * (h - 2 * pad);
@@ -49,10 +49,10 @@ function FunctionGrapher() {
   const pad = (yMax - yMin) * 0.1 || 1;
 
   return (
-    <div className="p-4 rounded-lg border glass-panel">
+    <div className="p-4 rounded-xl border glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <Sigma size={16} className="text-blue" />
-        <h3 className="font-sans font-semibold text-textMain">Function grapher</h3>
+        <Sigma size={16} className="text-muted" />
+        <h3 className="font-sans font-medium text-textMain">Function grapher</h3>
       </div>
       <div className="flex flex-col sm:flex-row gap-2 mb-3">
         <input
@@ -70,7 +70,7 @@ function FunctionGrapher() {
       {error ? (
         <p className="font-mono text-xs mb-2 text-red">{error}</p>
       ) : (
-        <GraphSVG points={points} xMin={-range} xMax={range} yMin={yMin - pad} yMax={yMax + pad} className="text-blue" />
+        <GraphSVG points={points} xMin={-range} xMax={range} yMin={yMin - pad} yMax={yMax + pad}/>
       )}
       <p className="font-mono text-[11px] mt-2 text-muted">
         supports: + - * / ^ ( ) sin cos tan sqrt abs log exp pow pi e
@@ -117,17 +117,17 @@ function QuadraticExplorer() {
   );
 
   return (
-    <div className="p-4 rounded-lg border glass-panel">
+    <div className="p-4 rounded-xl border glass-panel">
       <div className="flex items-center gap-2 mb-3">
-        <TrendingUp size={16} className="text-blue" />
-        <h3 className="font-sans font-semibold text-textMain">Quadratic explorer — ax² + bx + c</h3>
+        <TrendingUp size={16} className="text-muted" />
+        <h3 className="font-sans font-medium text-textMain">Quadratic explorer — ax² + bx + c</h3>
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mb-3">
         {slider("a", a, setA)}
         {slider("b", b, setB)}
         {slider("c", cc, setCc, -10, 10)}
       </div>
-      <GraphSVG points={points} xMin={-10} xMax={10} yMin={yMin - pad} yMax={yMax + pad} className="text-amber" />
+      <GraphSVG points={points} xMin={-10} xMax={10} yMin={yMin - pad} yMax={yMax + pad}/>
       <div className="font-mono text-xs mt-2 space-y-1 text-muted">
         <p>discriminant: <span className="text-textMain">{disc.toFixed(2)}</span></p>
         <p>roots: <span className="text-textMain">{roots}</span></p>
@@ -177,10 +177,10 @@ function NumberTheoryTools() {
 
   return (
     <div className="grid sm:grid-cols-2 gap-4">
-      <div className="p-4 rounded-lg border glass-panel">
+      <div className="p-4 rounded-xl border glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <Hash size={16} className="text-green" />
-          <h3 className="font-sans font-semibold text-textMain">Prime &amp; factors</h3>
+          <Hash size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-textMain">Prime &amp; factors</h3>
         </div>
         {field("n =", primeInput, setPrimeInput)}
         <div className="font-mono text-sm mt-3 space-y-1">
@@ -189,10 +189,10 @@ function NumberTheoryTools() {
         </div>
       </div>
 
-      <div className="p-4 rounded-lg border glass-panel">
+      <div className="p-4 rounded-xl border glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <GitBranch size={16} className="text-amber" />
-          <h3 className="font-sans font-semibold text-textMain">GCD / LCM</h3>
+          <GitBranch size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-textMain">GCD / LCM</h3>
         </div>
         <div className="flex gap-4">{field("a =", gcdA, setGcdA)}{field("b =", gcdB, setGcdB)}</div>
         <div className="font-mono text-sm mt-3 space-y-1 text-muted">
@@ -201,10 +201,10 @@ function NumberTheoryTools() {
         </div>
       </div>
 
-      <div className="p-4 rounded-lg border sm:col-span-2 glass-panel">
+      <div className="p-4 rounded-xl border sm:col-span-2 glass-panel">
         <div className="flex items-center gap-2 mb-3">
-          <Binary size={16} className="text-blue" />
-          <h3 className="font-sans font-semibold text-textMain">Base converter (from decimal)</h3>
+          <Binary size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-textMain">Base converter (from decimal)</h3>
         </div>
         {field("dec =", baseInput, setBaseInput)}
         <div className="grid grid-cols-3 gap-3 mt-3 font-mono text-sm">
@@ -221,12 +221,12 @@ export function PlaygroundTab() {
     const [tool, setTool] = useState("grapher");
   return (
     <div>
-      <Eyebrow colorKey="blue">playground.js — numbers you can push on</Eyebrow>
-      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Play with the math.</h2>
+      <Eyebrow>playground.js — numbers you can push on</Eyebrow>
+      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Play with the math</h2>
       <div className="flex flex-wrap gap-2 mb-5">
-        <Pill active={tool === "grapher"} onClick={() => setTool("grapher")} colorKey="blue">Function grapher</Pill>
-        <Pill active={tool === "quadratic"} onClick={() => setTool("quadratic")} colorKey="amber">Quadratic explorer</Pill>
-        <Pill active={tool === "numbers"} onClick={() => setTool("numbers")} colorKey="green">Number theory</Pill>
+        <Pill active={tool === "grapher"} onClick={() => setTool("grapher")}>Function grapher</Pill>
+        <Pill active={tool === "quadratic"} onClick={() => setTool("quadratic")}>Quadratic explorer</Pill>
+        <Pill active={tool === "numbers"} onClick={() => setTool("numbers")}>Number theory</Pill>
       </div>
       {tool === "grapher" && <FunctionGrapher />}
       {tool === "quadratic" && <QuadraticExplorer />}

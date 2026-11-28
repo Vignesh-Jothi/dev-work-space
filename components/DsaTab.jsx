@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, XCircle, Lightbulb, Play, RotateCcw, Copy, Check, ChevronRight, Sparkles } from "lucide-react";
+import { CheckCircle2, XCircle, Lightbulb, Play, RotateCcw, Copy, Check, ChevronRight, Shuffle } from "lucide-react";
 
 import { Pill, Eyebrow } from "./Pill";
 
@@ -227,43 +227,43 @@ export function DsaTab({ solved, setSolved }) {
 
   return (
     <div>
-      <Eyebrow colorKey="green">dsa.{LANGS.find((l) => l.id === lang).ext} — practice, in your language</Eyebrow>
-      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">
-        DSA practice, {solved.size}/{QUESTIONS.length} solved
+      <Eyebrow>dsa.{LANGS.find((l) => l.id === lang).ext} — practice, in your language</Eyebrow>
+      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
+        DSA practice, <span className="text-amber tabular-nums">{solved.size}/{QUESTIONS.length}</span> solved
       </h2>
 
       <div className="flex flex-wrap gap-2 mb-3">
         {LANGS.map((l) => (
-          <Pill key={l.id} active={lang === l.id} onClick={() => setLang(l.id)} colorKey="green">{l.label}</Pill>
+          <Pill key={l.id} active={lang === l.id} onClick={() => setLang(l.id)}>{l.label}</Pill>
         ))}
       </div>
       <div className="flex flex-wrap gap-2 mb-3">
         {TOPICS.map((t) => (
-          <Pill key={t} active={topic === t} onClick={() => setTopic(t)} colorKey="blue">{t}</Pill>
+          <Pill key={t} active={topic === t} onClick={() => setTopic(t)}>{t}</Pill>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2 mb-5">
         {DIFFICULTIES.map((d) => (
-          <Pill key={d} active={difficulty === d} onClick={() => setDifficulty(d)} colorKey={d === "Easy" ? "green" : d === "Medium" ? "amber" : d === "Hard" ? "red" : "muted"}>{d}</Pill>
+          <Pill key={d} active={difficulty === d} onClick={() => setDifficulty(d)}>{d}</Pill>
         ))}
         <button
           onClick={pickRandom}
           className="font-mono text-xs px-3 py-1.5 rounded-full border border-border ml-auto flex items-center gap-1.5 text-textMain bg-raised hover:bg-main transition-colors"
         >
-          <Sparkles size={13} /> New question
+          <Shuffle size={14} /> New question
         </button>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">
         {/* question panel */}
-        <div className="p-4 rounded-lg border glass-panel">
+        <div className="p-4 rounded-xl border glass-panel">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-sans font-bold text-lg text-textMain">{q.title}</h3>
+            <h3 className="font-sans font-medium text-lg text-textMain">{q.title}</h3>
             {solved.has(q.id) && <CheckCircle2 size={18} className="text-green" />}
           </div>
           <div className="flex gap-2 mb-3">
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ color: diffColor[q.difficulty], background: diffColor[q.difficulty] + "1A" }}>{q.difficulty}</span>
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded text-muted bg-border/30">{q.topic}</span>
+            <span className={`font-mono text-[11px] px-2 py-0.5 rounded-md bg-raised ${diffClass[q.difficulty]}`}>{q.difficulty}</span>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md text-muted bg-raised">{q.topic}</span>
           </div>
           <p className="font-sans text-sm leading-relaxed mb-3 text-textMain">{q.description}</p>
           {q.examples.map((ex, i) => (
@@ -275,33 +275,33 @@ export function DsaTab({ solved, setSolved }) {
 
           <div className="mt-4">
             <div className="flex items-center gap-1.5 mb-2">
-              <Lightbulb size={14} className="text-amber" />
-              <span className="font-mono text-xs text-amber">hints</span>
+              <Lightbulb size={14} className="text-muted" />
+              <span className="font-mono text-xs text-muted">hints</span>
             </div>
             {q.hints.slice(0, hintsShown).map((h, i) => (
               <p key={i} className="font-sans text-sm mb-1.5 text-muted">{i + 1}. {h}</p>
             ))}
             {hintsShown < q.hints.length && (
-              <button onClick={() => setHintsShown(hintsShown + 1)} className="font-mono text-xs flex items-center gap-1 text-blue">
-                reveal hint {hintsShown + 1}/{q.hints.length} <ChevronRight size={13} />
+              <button onClick={() => setHintsShown(hintsShown + 1)} className="font-mono text-xs flex items-center gap-1 text-amber hover:opacity-80 transition-opacity">
+                reveal hint {hintsShown + 1}/{q.hints.length} <ChevronRight size={14} />
               </button>
             )}
           </div>
         </div>
 
         {/* editor panel */}
-        <div className="p-4 rounded-lg border flex flex-col glass-panel">
+        <div className="p-4 rounded-xl border flex flex-col glass-panel">
           <div className="flex items-center justify-between mb-2">
             <span className="font-mono text-xs text-muted">solve.{LANGS.find((l) => l.id === lang).ext}</span>
             <div className="flex gap-2">
               <button onClick={copyCode} className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted">
-                {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "copied" : "copy"}
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "copied" : "copy"}
               </button>
               <button
                 onClick={() => setCode({ ...code, [codeKey]: q.sig[lang] })}
                 className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted hover:bg-raised transition-colors"
               >
-                <RotateCcw size={12} /> reset
+                <RotateCcw size={14} /> reset
               </button>
             </div>
           </div>
@@ -314,7 +314,7 @@ export function DsaTab({ solved, setSolved }) {
           {lang === "javascript" ? (
             <button
               onClick={handleRun}
-              className="font-sans text-sm mt-3 px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 bg-green text-main font-bold hover:opacity-90 active:scale-95 transition-all"
+              className="font-sans text-sm mt-3 px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 bg-amber text-main font-medium hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
             >
               <Play size={14} /> Run tests
             </button>
@@ -326,10 +326,10 @@ export function DsaTab({ solved, setSolved }) {
 
           {runResult && (
             <div className="mt-3 font-mono text-xs space-y-1.5 max-h-40 overflow-auto">
-              {runResult.compileError && <p className="text-red">✗ {runResult.compileError}</p>}
+              {runResult.compileError && <p className="text-red">{runResult.compileError}</p>}
               {runResult.results.map((r, i) => (
                 <div key={i} className={`flex items-start gap-1.5 ${r.pass ? "text-green" : "text-red"}`}>
-                  {r.pass ? <CheckCircle2 size={13} className="mt-0.5 shrink-0" /> : <XCircle size={13} className="mt-0.5 shrink-0" />}
+                  {r.pass ? <CheckCircle2 size={14} className="mt-0.5 shrink-0" /> : <XCircle size={14} className="mt-0.5 shrink-0" />}
                   <span>
                     args {JSON.stringify(r.args)} → {r.error ? `error: ${r.error}` : JSON.stringify(r.actual)}
                     {!r.pass && !r.error && ` (expected ${JSON.stringify(r.expected)})`}
@@ -337,7 +337,7 @@ export function DsaTab({ solved, setSolved }) {
                 </div>
               ))}
               {!runResult.compileError && runResult.results.every((r) => r.pass) && (
-                <p className="text-green font-bold">All tests passed ✓ marked as solved.</p>
+                <p className="text-green font-medium">All tests passed, marked as solved</p>
               )}
             </div>
           )}

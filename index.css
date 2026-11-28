@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,46 +6,43 @@
 
 @layer base {
   :root {
-    /* Light Theme - Clean and Crisp */
-    --bg-main: 248 250 252; /* #F8FAFC (slate-50) */
-    --bg-panel: 255 255 255; /* #FFFFFF */
-    --bg-raised: 241 245 249; /* slate-100 */
-    --color-border: 226 232 240; /* slate-200 */
-    
-    --text-main: 15 23 42; /* slate-900 */
-    --text-muted: 100 116 139; /* slate-500 */
-    
-    /* Vibrant Accents */
-    --accent-amber: 217 119 6; /* amber-600 */
-    --accent-blue: 37 99 235; /* blue-600 */
-    --accent-green: 22 163 74; /* green-600 */
-    --accent-red: 220 38 38; /* red-600 */
-    --accent-purple: 147 51 234; /* purple-600 */
-    --accent-cyan: 8 145 178; /* cyan-600 */
+    /* Light: graphite ramp */
+    --bg-main: 250 250 250;
+    --bg-panel: 255 255 255;
+    --bg-raised: 244 244 245;
+    --color-border: 229 229 231;
+
+    --text-main: 23 23 23;
+    --text-muted: 82 82 82;
+
+    /* One accent, plus meaning-only semantics. Shades darkened for 4.5:1 as text on white */
+    --accent-amber: 180 83 9;
+    --accent-green: 21 128 61;
+    --accent-red: 220 38 38;
   }
 
   .dark {
-    /* Dark Theme - Premium Deep Slate */
-    --bg-main: 15 23 42; /* #0F172A (slate-900) */
-    --bg-panel: 30 41 59; /* #1E293B (slate-800) */
-    --bg-raised: 51 65 85; /* #334155 (slate-700) */
-    --color-border: 51 65 85; /* slate-700 */
-    
-    --text-main: 248 250 252; /* slate-50 */
-    --text-muted: 148 163 184; /* slate-400 */
-    
-    /* Luminous Accents */
-    --accent-amber: 251 191 36; /* amber-400 */
-    --accent-blue: 96 165 250; /* blue-400 */
-    --accent-green: 74 222 128; /* green-400 */
-    --accent-red: 248 113 113; /* red-400 */
-    --accent-purple: 192 132 252; /* purple-400 */
-    --accent-cyan: 34 211 238; /* cyan-400 */
+    /* Dark: graphite ramp */
+    --bg-main: 20 20 21;
+    --bg-panel: 25 25 27;
+    --bg-raised: 35 35 37;
+    --color-border: 42 42 45;
+
+    --text-main: 237 237 237;
+    --text-muted: 161 161 166;
+
+    --accent-amber: 240 166 58;
+    --accent-green: 76 195 138;
+    --accent-red: 229 72 77;
   }
 
   body {
-    @apply bg-main text-main font-sans antialiased selection:bg-blue/30;
+    @apply bg-main text-textMain font-sans antialiased selection:bg-amber/30;
   }
+
+  .lucide { stroke-width: 1.5; }
+  input[type="range"] { accent-color: rgb(var(--accent-amber)); }
+  :focus-visible { outline: 2px solid rgb(var(--accent-amber) / 0.6); outline-offset: 2px; }
 }
 
 @layer utilities {
@@ -59,12 +56,17 @@
   .devlab-scrollbar::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
+  /* name kept so existing call sites don't change; it's a plain raised surface now */
   .glass-panel {
-    @apply bg-panel/70 backdrop-blur-md border border-border shadow-sm;
+    @apply bg-panel border border-border;
   }
-  
+
   .glass-header {
-    @apply bg-main/80 backdrop-blur-lg border-b border-border;
+    @apply bg-main border-b border-border;
+  }
+
+  .devlab-card-hover {
+    @apply transition-colors duration-150 hover:border-textMain/20;
   }
 }

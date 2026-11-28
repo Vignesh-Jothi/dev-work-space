@@ -116,25 +116,25 @@ export function AgentsTab() {
 
   return (
     <div>
-      <Eyebrow colorKey="purple">agents.md — briefing your AI agent</Eyebrow>
-      <h2 className="font-sans text-2xl font-bold mb-4 text-textMain">Write context files agents actually use.</h2>
+      <Eyebrow>agents.md — briefing your AI agent</Eyebrow>
+      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Write context files agents actually use</h2>
 
       {/* stats strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {AGENT_STATS.map((s) => (
-          <div key={s.label} className="p-3 rounded-lg border text-center glass-panel">
-            <div className="font-mono font-bold text-lg text-purple">{s.value}</div>
-            <div className="font-mono text-[10px] mt-0.5 text-muted">{s.label}</div>
+          <div key={s.label} className="p-4 rounded-xl border glass-panel">
+            <div className="font-mono text-xs text-muted">{s.label}</div>
+            <div className="font-mono font-medium text-xl mt-1 text-textMain tabular-nums">{s.value}</div>
           </div>
         ))}
       </div>
 
       {/* do / don't */}
       <div className="grid sm:grid-cols-2 gap-4 mb-6">
-        <div className="p-4 rounded-lg border glass-panel">
+        <div className="p-4 rounded-xl border glass-panel">
           <div className="flex items-center gap-1.5 mb-2">
-            <CheckCircle2 size={15} className="text-green" />
-            <h3 className="font-sans font-semibold text-sm text-green">Do</h3>
+            <CheckCircle2 size={16} className="text-muted" />
+            <h3 className="font-sans font-medium text-sm text-green">Do</h3>
           </div>
           <ul className="space-y-2">
             {AGENT_DOS.map((d, i) => (
@@ -142,10 +142,10 @@ export function AgentsTab() {
             ))}
           </ul>
         </div>
-        <div className="p-4 rounded-lg border glass-panel">
+        <div className="p-4 rounded-xl border glass-panel">
           <div className="flex items-center gap-1.5 mb-2">
             <XCircle size={15} className="text-red" />
-            <h3 className="font-sans font-semibold text-sm text-red">Don't</h3>
+            <h3 className="font-sans font-medium text-sm text-red">Don't</h3>
           </div>
           <ul className="space-y-2">
             {AGENT_DONTS.map((d, i) => (
@@ -158,13 +158,13 @@ export function AgentsTab() {
       {/* section reference */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 mb-2">
-          <ListChecks size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">What goes in each section</h3>
+          <ListChecks size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-sm text-textMain">What goes in each section</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-2">
           {AGENT_SECTIONS.map((s) => (
-            <div key={s.name} className="p-3 rounded-lg border glass-panel">
-              <div className="font-mono text-xs font-semibold mb-1 text-purple">{s.name}</div>
+            <div key={s.name} className="p-3 rounded-xl border glass-panel">
+              <div className="font-mono text-xs font-medium mb-1 text-textMain">{s.name}</div>
               <div className="font-sans text-xs leading-relaxed text-muted">{s.desc}</div>
             </div>
           ))}
@@ -174,11 +174,11 @@ export function AgentsTab() {
       {/* builder */}
       <div className="mb-6">
         <div className="flex items-center gap-1.5 mb-2">
-          <FileText size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">Build your own</h3>
+          <FileText size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-sm text-textMain">Build your own</h3>
         </div>
         <div className="grid lg:grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg border space-y-3 glass-panel">
+          <div className="p-4 rounded-xl border space-y-3 glass-panel">
             <div className="grid sm:grid-cols-2 gap-3">
               <div>{fieldLabel("project name")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></div>
               <div>{fieldLabel("stack")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></div>
@@ -196,11 +196,11 @@ export function AgentsTab() {
             <div>{fieldLabel("testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></div>
           </div>
 
-          <div className="p-4 rounded-lg border flex flex-col glass-panel">
+          <div className="p-4 rounded-xl border flex flex-col glass-panel">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs text-muted">AGENTS.md preview</span>
               <button onClick={copyMd} className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded border border-border text-muted">
-                {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "copied" : "copy"}
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "copied" : "copy"}
               </button>
             </div>
             <pre className="font-mono text-xs rounded-lg p-3 overflow-auto flex-1 whitespace-pre-wrap bg-main text-textMain border border-border">
@@ -216,8 +216,8 @@ export function AgentsTab() {
       {/* resources */}
       <div>
         <div className="flex items-center gap-1.5 mb-2">
-          <Bot size={15} className="text-purple" />
-          <h3 className="font-sans font-semibold text-sm text-textMain">Further reading</h3>
+          <Bot size={16} className="text-muted" />
+          <h3 className="font-sans font-medium text-sm text-textMain">Further reading</h3>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           {AGENT_RESOURCES.map((r) => (
@@ -226,11 +226,11 @@ export function AgentsTab() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-lg border block hover:opacity-90 devlab-card-hover transition-opacity glass-panel"
+              className="p-3 rounded-xl border block devlab-card-hover glass-panel"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-sans text-sm font-semibold text-textMain">{r.title}</span>
-                <ExternalLink size={13} className="text-muted" />
+                <span className="font-sans text-sm font-medium text-textMain">{r.title}</span>
+                <ExternalLink size={14} className="text-muted" />
               </div>
               <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
             </a>

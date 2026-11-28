@@ -6,11 +6,11 @@ import {
 } from "./components";
 
 const TAB_META = [
-  { id: "learn", label: "learn.md", desc: "Curated signal — what to pick up, what to put down", colorKey: "amber", colorClass: "text-amber bg-amber/10", iconColor: "text-amber", icon: BookOpen },
-  { id: "playground", label: "playground.js", desc: "An interactive sandbox for functions and numbers", colorKey: "blue", colorClass: "text-blue bg-blue/10", iconColor: "text-blue", icon: Calculator },
-  { id: "dsa", label: "dsa practice", desc: "Practice problems in the language you actually use", colorKey: "green", colorClass: "text-green bg-green/10", iconColor: "text-green", icon: Terminal },
-  { id: "agents", label: "agents.md", desc: "Write and preview context files for AI coding agents", colorKey: "purple", colorClass: "text-purple bg-purple/10", iconColor: "text-purple", icon: Bot },
-  { id: "sysdesign", label: "system-design.md", desc: "Core patterns, a capacity estimator, and curated resources", colorKey: "cyan", colorClass: "text-cyan bg-cyan/10", iconColor: "text-cyan", icon: Network },
+  { id: "learn", label: "learn.md", desc: "Curated signal — what to pick up, what to put down", icon: BookOpen },
+  { id: "playground", label: "playground.js", desc: "An interactive sandbox for functions and numbers", icon: Calculator },
+  { id: "dsa", label: "dsa practice", desc: "Practice problems in the language you actually use", icon: Terminal },
+  { id: "agents", label: "agents.md", desc: "Write and preview context files for AI coding agents", icon: Bot },
+  { id: "sysdesign", label: "system-design.md", desc: "Core patterns, a capacity estimator, and curated resources", icon: Network },
 ];
 
 function DevLabInner() {
@@ -32,24 +32,24 @@ function DevLabInner() {
   const active = TAB_META.find((t) => t.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-main font-sans flex flex-col sm:flex-row transition-colors duration-300">
+    <div className="min-h-screen bg-main font-sans flex flex-col sm:flex-row ">
       <Sidebar tabs={TAB_META} activeTab={activeTab} onTabChange={setActiveTab} />
 
       <div className="order-1 sm:order-2 flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 glass-header">
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-6 h-16 glass-header">
           <div className="flex items-center gap-2.5 min-w-0 animate-fade-in-up">
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm ${active.colorClass}`}>
-              <active.icon size={16} className={active.iconColor} />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-raised text-muted">
+              <active.icon size={16} />
             </div>
             <div className="min-w-0">
-              <div className="font-mono text-sm font-semibold truncate text-textMain">{active.label}</div>
+              <div className="font-mono text-sm font-medium truncate text-textMain">{active.label}</div>
               <div className="text-xs truncate hidden sm:block text-muted">{active.desc}</div>
             </div>
           </div>
           <div className="sm:hidden">
             <button
               onClick={toggle}
-              className="font-mono text-[11px] px-3 py-1.5 rounded-full border border-border text-textMain bg-raised shadow-sm active:scale-95 transition-all"
+              className="font-mono text-[11px] px-3 py-1.5 rounded-full border border-border text-textMain bg-raised active:scale-[0.98] transition-colors"
             >
               {mode === "dark" ? "light" : "dark"}
             </button>
