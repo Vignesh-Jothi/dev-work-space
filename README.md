@@ -64,7 +64,9 @@ dev-work-space/
 
 ## Deployment
 
-The app is configured for GitHub Pages. Run:
+The site deploys automatically. Every push or merged pull request to `master` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the app and publishes `dist/` to the `gh-pages` branch. Pull requests into `master` get a build check without deploying. To redeploy by hand, run the workflow from the Actions tab.
+
+A manual deploy from your machine still works:
 
 ```bash
 npm run deploy
