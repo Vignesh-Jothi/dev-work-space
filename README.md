@@ -2,6 +2,7 @@
 
 [![Deploy to GitHub Pages](https://github.com/Vignesh-Jothi/dev-work-space/actions/workflows/deploy.yml/badge.svg)](https://github.com/Vignesh-Jothi/dev-work-space/actions/workflows/deploy.yml)
 [![Live site](https://img.shields.io/badge/live-vignesh--jothi.github.io%2Fdev--work--space-2f4a8a)](https://vignesh-jothi.github.io/dev-work-space/)
+[![GitSkins: how it works](https://www.gitskins.com/api/badge/diagram?repo=Vignesh-Jothi/dev-work-space)](https://www.gitskins.com/Vignesh-Jothi/dev-work-space)
 
 A personal study bench for software development: notes, a math playground, DSA practice, an AGENTS.md writer and system-design basics, in one app.
 
@@ -21,6 +22,19 @@ Each tab has its own URL (`#learn`, `#playground`, `#dsa`, `#agents`, `#sysdesig
 
 - Solved problems and your light/dark choice are saved in your browser's local storage. With no saved choice, the app follows your system theme.
 - Drafts (your code, the AGENTS.md form) are kept while you switch tabs, but not across a page reload.
+
+## How it works
+
+The sidebar sets the URL hash, `DevLab.jsx` routes to a tab, and the theme and solved problems are saved in local storage.
+
+<a href="https://www.gitskins.com/Vignesh-Jothi/dev-work-space">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/repo-diagram/image?owner=Vignesh-Jothi&repo=dev-work-space&theme=dark" />
+    <img src="https://www.gitskins.com/api/repo-diagram/image?owner=Vignesh-Jothi&repo=dev-work-space&theme=light" alt="Architecture diagram: a visitor picks a tab in the sidebar, which changes the URL hash; DevLab.jsx renders the Learn, Playground, DSA, Agents.md and System Design tabs; ThemeContext and the DSA tab save to local storage" width="100%" />
+  </picture>
+</a>
+
+<sub>Diagram drawn from the code by [GitSkins](https://www.gitskins.com/Vignesh-Jothi/dev-work-space). Click it for the interactive version, where each box opens its file.</sub>
 
 ## Design
 
@@ -87,19 +101,3 @@ A manual deploy from your machine still works:
 ```bash
 npm run deploy
 ```
-
-## Built by
-
-<a href="https://github.com/Vignesh-Jothi">
-  <img src="https://www.gitskins.com/api/section/hero?username=Vignesh-Jothi&theme=github-dark&style=aura" alt="Vignesh Jothi's GitHub profile" width="100%" />
-</a>
-
-<a href="https://github.com/Vignesh-Jothi">
-  <img src="https://www.gitskins.com/api/section/stats?username=Vignesh-Jothi&theme=github-dark&style=aura" alt="GitHub stats for Vignesh-Jothi: stars, contributions, repos and followers" width="100%" />
-</a>
-
-<a href="https://github.com/Vignesh-Jothi">
-  <img src="https://www.gitskins.com/api/section/stack?username=Vignesh-Jothi&theme=github-dark&style=aura" alt="Languages used across Vignesh-Jothi's repositories" width="100%" />
-</a>
-
-<sub>Profile cards by [GitSkins](https://www.gitskins.com). They're live images that update as the GitHub activity changes.</sub>
