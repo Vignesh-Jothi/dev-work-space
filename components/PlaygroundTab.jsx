@@ -60,12 +60,13 @@ function FunctionGrapher() {
           onChange={(e) => setExpr(e.target.value)}
           className="font-mono  text-sm flex-1 px-3 py-2 rounded-lg border outline-none border-border bg-main text-textMain"
           placeholder="e.g. sin(x)*x, x^2-3*x+2, sqrt(abs(x))"
+          aria-label="f(x)"
         />
-        <div className="flex items-center gap-2 font-mono text-xs text-muted">
+        <label className="flex items-center gap-2 font-mono text-xs text-muted">
           <span>range ±</span>
-          <input type="range" min="2" max="30" value={range} onChange={(e) => setRange(Number(e.target.value))} />
+          <input type="range" min="2" max="30" value={range} onChange={(e) => setRange(Number(e.target.value))} className="h-6" />
           <span>{range}</span>
-        </div>
+        </label>
       </div>
       {error ? (
         <p className="font-mono text-xs mb-2 text-red">{error}</p>
@@ -109,11 +110,11 @@ function QuadraticExplorer() {
   const pad = (yMax - yMin) * 0.1 || 1;
 
   const slider = (label, val, set, min = -5, max = 5, step = 0.1) => (
-    <div className="flex items-center gap-2 font-mono text-xs text-muted">
+    <label className="flex items-center gap-2 font-mono text-xs text-muted">
       <span className="w-3 text-amber">{label}</span>
-      <input type="range" min={min} max={max} step={step} value={val} onChange={(e) => set(Number(e.target.value))} className="flex-1" />
+      <input type="range" min={min} max={max} step={step} value={val} onChange={(e) => set(Number(e.target.value))} className="flex-1 h-6" />
       <span className="w-10 text-right text-textMain">{val}</span>
-    </div>
+    </label>
   );
 
   return (
@@ -165,14 +166,14 @@ function NumberTheoryTools() {
   const bNum = parseInt(baseInput, 10) || 0;
 
   const field = (label, val, set) => (
-    <div className="flex items-center gap-2">
+    <label className="flex items-center gap-2">
       <span className="font-mono text-xs w-16 text-muted">{label}</span>
       <input
         value={val}
         onChange={(e) => set(e.target.value.replace(/[^0-9-]/g, ""))}
         className="font-mono  text-sm px-2 py-1 rounded border outline-none w-24 border-border bg-main text-textMain"
       />
-    </div>
+    </label>
   );
 
   return (
@@ -222,7 +223,7 @@ export function PlaygroundTab() {
   return (
     <div>
       <Eyebrow>playground.js — numbers you can push on</Eyebrow>
-      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Play with the math</h2>
+      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Play with the math</h1>
       <div className="flex flex-wrap gap-2 mb-5">
         <Pill active={tool === "grapher"} onClick={() => setTool("grapher")}>Function grapher</Pill>
         <Pill active={tool === "quadratic"} onClick={() => setTool("quadratic")}>Quadratic explorer</Pill>

@@ -4,9 +4,10 @@ import { BookOpen, CheckCircle2, XCircle, FileText, ListChecks, Bot, ExternalLin
 import { Eyebrow } from "./Pill";
 
 const AGENT_STATS = [
-  { label: "repos using it", value: "60,000+" },
-  { label: "tools that read it", value: "30+" },
-  { label: "hard size cap", value: "32 KiB" },
+  { label: "open-source repos using it", value: "60k+", url: "https://agents.md/" },
+  { label: "tools listed on agents.md", value: "20+", url: "https://agents.md/" },
+  // shortcut: from Codex's project_doc_max_bytes default, not re-verified; link a source when confirmed
+  { label: "Codex default size cap", value: "32 KiB" },
   { label: "recommended length", value: "<150 lines" },
 ];
 
@@ -112,12 +113,12 @@ export function AgentsTab() {
 
   const inputCls = "font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full";
   const inputStyle = "border-border bg-main text-textMain";
-  const fieldLabel = (t) => <label className="font-mono text-xs block mb-1 text-muted">{t}</label>;
+  const fieldLabel = (t) => <span className="font-mono text-xs block mb-1 text-muted">{t}</span>;
 
   return (
     <div>
       <Eyebrow>agents.md — briefing your AI agent</Eyebrow>
-      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Write context files agents actually use</h2>
+      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Write context files agents actually use</h1>
 
       {/* stats strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -125,6 +126,11 @@ export function AgentsTab() {
           <div key={s.label} className="p-4 rounded-xl border glass-panel">
             <div className="font-mono text-xs text-muted">{s.label}</div>
             <div className="font-mono font-medium text-xl mt-1 text-textMain tabular-nums">{s.value}</div>
+            {s.url && (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 font-mono text-[11px] text-muted underline underline-offset-2 hover:text-textMain transition-colors">
+                source
+              </a>
+            )}
           </div>
         ))}
       </div>
@@ -180,20 +186,21 @@ export function AgentsTab() {
         <div className="grid lg:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl border space-y-3 glass-panel">
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("project name")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></div>
-              <div>{fieldLabel("stack")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></div>
+              <label className="block">{fieldLabel("project name")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.projectName} onChange={set("projectName")} /></label>
+              <label className="block">{fieldLabel("stack")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.stack} onChange={set("stack")} /></label>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>{fieldLabel("install")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.install} onChange={set("install")} /></div>
-              <div>{fieldLabel("dev")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.dev} onChange={set("dev")} /></div>
-              <div>{fieldLabel("build")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.build} onChange={set("build")} /></div>
-              <div>{fieldLabel("test")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.test} onChange={set("test")} /></div>
+              <label className="block">{fieldLabel("install")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.install} onChange={set("install")} /></label>
+              <label className="block">{fieldLabel("dev")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.dev} onChange={set("dev")} /></label>
+              <label className="block">{fieldLabel("build")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.build} onChange={set("build")} /></label>
+              <label className="block">{fieldLabel("test")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.test} onChange={set("test")} /></label>
+              <label className="block">{fieldLabel("lint")}<input className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.lint} onChange={set("lint")} /></label>
             </div>
-            <div>{fieldLabel("always do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.always} onChange={set("always")} /></div>
-            <div>{fieldLabel("ask first (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.askFirst} onChange={set("askFirst")} /></div>
-            <div>{fieldLabel("never do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.never} onChange={set("never")} /></div>
-            <div>{fieldLabel("code style")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.codeStyle} onChange={set("codeStyle")} /></div>
-            <div>{fieldLabel("testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></div>
+            <label className="block">{fieldLabel("always do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.always} onChange={set("always")} /></label>
+            <label className="block">{fieldLabel("ask first (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.askFirst} onChange={set("askFirst")} /></label>
+            <label className="block">{fieldLabel("never do (one per line)")}<textarea rows={3} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.never} onChange={set("never")} /></label>
+            <label className="block">{fieldLabel("code style")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.codeStyle} onChange={set("codeStyle")} /></label>
+            <label className="block">{fieldLabel("testing")}<textarea rows={2} className={`font-mono text-sm px-3 py-2 rounded-lg border outline-none w-full ${inputStyle} ${inputCls}`} value={form.testing} onChange={set("testing")} /></label>
           </div>
 
           <div className="p-4 rounded-xl border flex flex-col glass-panel">
@@ -206,8 +213,8 @@ export function AgentsTab() {
             <pre className="font-mono text-xs rounded-lg p-3 overflow-auto flex-1 whitespace-pre-wrap bg-main text-textMain border border-border">
               {md}
             </pre>
-            <p className={`font-mono text-[11px] mt-2 ${lineCount > 150 ? "text-red" : "text-muted"}`}>
-              {lineCount} lines · {byteSize} bytes {lineCount > 150 ? "— trim toward 150 lines" : "· within the recommended range"}
+            <p className={`font-mono text-[11px] mt-2 ${lineCount > 150 || byteSize > 32768 ? "text-red" : "text-muted"}`}>
+              {lineCount} lines · {byteSize} bytes {byteSize > 32768 ? "— over Codex's 32 KiB default, it will be truncated" : lineCount > 150 ? "— trim toward 150 lines" : "· within the recommended range"}
             </p>
           </div>
         </div>

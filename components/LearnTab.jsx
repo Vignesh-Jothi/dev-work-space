@@ -35,18 +35,18 @@ export function LearnTab() {
   return (
     <div>
       <Eyebrow>learn.md — curated signal from the web</Eyebrow>
-      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
+      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
         What to pick up<br/>What to put down
-      </h2>
+      </h1>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="flex items-center gap-2 flex-1 px-3 h-9 rounded-lg border border-border bg-panel focus-within:border-textMain/30 transition-colors">
+        <div className="flex items-center gap-2 flex-1 px-3 h-9 rounded-lg border border-border bg-panel focus-within:border-amber transition-colors">
           <Search size={16} className="text-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search" aria-label="Search notes"
-            className="font-sans bg-transparent outline-none text-sm flex-1 text-textMain placeholder:text-muted/60"
+            className="font-sans bg-transparent outline-none focus-visible:!outline-none text-sm flex-1 text-textMain placeholder:text-muted/60"
           />
         </div>
         <div className="flex gap-2">

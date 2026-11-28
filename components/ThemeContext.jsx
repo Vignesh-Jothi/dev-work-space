@@ -12,6 +12,8 @@ export function ThemeProvider({ children }) {
         const res = await window.storage?.get("theme-mode");
         if (res?.value === "light" || res?.value === "dark") {
           setMode(res.value);
+        } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+          setMode("light");
         }
       } catch (e) {
         // Fallback to media query if no saved preference

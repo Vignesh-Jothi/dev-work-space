@@ -196,11 +196,12 @@ export function DsaTab({ solved, setSolved }) {
     () => QUESTIONS.filter((q) => (topic === "All" || q.topic === topic) && (difficulty === "All" || q.difficulty === difficulty)),
     [topic, difficulty]
   );
-  const q = QUESTIONS.find((qq) => qq.id === currentId) || pool[0] || QUESTIONS[0];
-  const codeKey = `${q.id}:${lang}`;
-  const editorValue = code[codeKey] ?? q.sig[lang];
+  // the shown question always matches the filters; null when nothing matches
+  const q = pool.find((qq) => qq.id === currentId) || pool[0] || null;
+  const codeKey = q ? `${q.id}:${lang}` : "";
+  const editorValue = q ? code[codeKey] ?? q.sig[lang] : "";
 
-  useEffect(() => { setHintsShown(0); setRunResult(null); }, [currentId, lang]);
+  useEffect(() => { setHintsShown(0); setRunResult(null); }, [q?.id, lang]);
 
   const pickRandom = () => {
     const options = pool.length ? pool : QUESTIONS;
@@ -228,9 +229,9 @@ export function DsaTab({ solved, setSolved }) {
   return (
     <div>
       <Eyebrow>dsa.{LANGS.find((l) => l.id === lang).ext} — practice, in your language</Eyebrow>
-      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
+      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
         DSA practice, <span className="text-amber tabular-nums">{solved.size}/{QUESTIONS.length}</span> solved
-      </h2>
+      </h1>
 
       <div className="flex flex-wrap gap-2 mb-3">
         {LANGS.map((l) => (
@@ -254,6 +255,11 @@ export function DsaTab({ solved, setSolved }) {
         </button>
       </div>
 
+      {!q ? (
+        <p className="font-sans text-sm text-muted text-center py-10 rounded-xl border border-border border-dashed">
+          No {difficulty !== "All" ? difficulty : ""} {topic !== "All" ? topic : ""} questions yet. Try another filter.
+        </p>
+      ) : (
       <div className="grid lg:grid-cols-2 gap-4">
         {/* question panel */}
         <div className="p-4 rounded-xl border glass-panel">
@@ -282,7 +288,7 @@ export function DsaTab({ solved, setSolved }) {
               <p key={i} className="font-sans text-sm mb-1.5 text-muted">{i + 1}. {h}</p>
             ))}
             {hintsShown < q.hints.length && (
-              <button onClick={() => setHintsShown(hintsShown + 1)} className="font-mono text-xs flex items-center gap-1 text-amber hover:opacity-80 transition-opacity">
+              <button onClick={() => setHintsShown(hintsShown + 1)} className="font-mono text-xs flex items-center gap-1 py-1 min-h-6 text-amber hover:opacity-80 transition-opacity">
                 reveal hint {hintsShown + 1}/{q.hints.length} <ChevronRight size={14} />
               </button>
             )}
@@ -343,6 +349,7 @@ export function DsaTab({ solved, setSolved }) {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

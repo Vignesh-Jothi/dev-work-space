@@ -54,15 +54,15 @@ function CapacityEstimator() {
   const fmt = (n, d = 1) => (Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: d }) : "—");
 
   const field = (label, val, set, hint) => (
-    <div>
-      <label className="font-mono text-xs block mb-1 text-muted">{label}</label>
+    <label className="block">
+      <span className="font-mono text-xs block mb-1 text-muted">{label}</span>
       <input
         value={val}
         onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ""))}
         className="font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full border-border bg-main text-textMain"
       />
-      {hint && <p className="font-mono text-xs mt-1 text-muted">{hint}</p>}
-    </div>
+      {hint && <span className="font-mono text-xs mt-1 block text-muted">{hint}</span>}
+    </label>
   );
 
   const stat = (label, value) => (
@@ -101,7 +101,7 @@ export function SystemDesignTab() {
     return (
     <div>
       <Eyebrow>system-design.md — how the pieces fit together</Eyebrow>
-      <h2 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Building blocks of systems at scale</h2>
+      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Building blocks of systems at scale</h1>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
         {SD_CONCEPTS.map((s) => {
