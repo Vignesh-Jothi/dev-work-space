@@ -1,5 +1,5 @@
 export { ThemeCtx, ThemeProvider, useTheme, panelStyle, FONT_STYLE } from "./ThemeContext";
-export { Pill, Eyebrow } from "./Pill";
+export { Pill, PageTitle, SectionTitle, ReadingList, TermList } from "./Pill";
 export { LearnTab } from "./LearnTab";
 export { PlaygroundTab } from "./PlaygroundTab";
 export { DsaTab } from "./DsaTab";

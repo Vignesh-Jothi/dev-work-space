@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { BookOpen, Network, Server, Zap, Database, Layers, Shield, GitBranch, Gauge, Binary, CheckCircle2, ExternalLink } from "lucide-react";
 
-import { Eyebrow } from "./Pill";
+import { PageTitle, SectionTitle, ReadingList, TermList } from "./Pill";
 
 const SD_CONCEPTS = [
   { title: "Load balancing", icon: "Server", desc: "Spread requests across servers (round robin, least connections, consistent hashing) so no single node is overwhelmed." },
@@ -15,7 +14,6 @@ const SD_CONCEPTS = [
   { title: "Consistent hashing", icon: "Binary", desc: "Minimizes how much data moves around when nodes are added or removed from a distributed cache or store." },
   { title: "Idempotency", icon: "CheckCircle2", desc: "Design writes so retrying a request (after a timeout or at-least-once delivery) never double-applies it." },
 ];
-const SD_ICONS = { Server, Zap, Network, Database, Layers, Shield, GitBranch, Gauge, Binary, CheckCircle2 };
 
 const SD_RESOURCES = [
   { title: "The System Design Primer", blurb: "The most-starred open-source collection of system design write-ups, sample interview solutions, and trade-off summaries.", url: "https://github.com/donnemartin/system-design-primer" },
@@ -55,29 +53,26 @@ function CapacityEstimator() {
 
   const field = (label, val, set, hint) => (
     <label className="block">
-      <span className="font-mono text-xs block mb-1 text-muted">{label}</span>
+      <span className="text-sm block mb-1 text-muted">{label}</span>
       <input
         value={val}
         onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ""))}
-        className="font-mono  text-sm px-3 py-2 rounded-lg border outline-none w-full border-border bg-main text-textMain"
+        className="font-mono  text-sm px-3 py-2 rounded border outline-none w-full border-border bg-main text-textMain"
       />
-      {hint && <span className="font-mono text-xs mt-1 block text-muted">{hint}</span>}
+      {hint && <span className="text-sm mt-1 block text-muted">{hint}</span>}
     </label>
   );
 
   const stat = (label, value) => (
-    <div className="p-3 rounded-lg bg-main">
-      <div className="font-mono text-xs text-muted">{label}</div>
-      <div className="font-mono font-medium text-base text-textMain tabular-nums">{value}</div>
+    <div>
+      <div className="text-sm text-muted">{label}</div>
+      <div className="text-xl font-medium mt-0.5 text-textMain tabular-nums">{value}</div>
     </div>
   );
 
   return (
-    <div className="p-4 rounded-xl border devlab-card-hover glass-panel">
-      <div className="flex items-center gap-2 mb-3">
-        <Gauge size={16} className="text-muted" />
-        <h3 className="font-sans font-medium text-textMain">Back-of-the-envelope estimator</h3>
-      </div>
+    <div className="p-5 rounded-md sheet">
+      <SectionTitle>Back-of-the-envelope estimator</SectionTitle>
       <div className="grid sm:grid-cols-3 gap-3 mb-4">
         {field("daily active users", dau, setDau)}
         {field("requests / user / day", reqPerUser, setReqPerUser)}
@@ -85,7 +80,7 @@ function CapacityEstimator() {
         {field("avg payload (KB)", payloadKb, setPayloadKb)}
         {field("replication factor", replication, setReplication, "copies stored per write")}
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="pad-grid grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-5 p-5 rounded border border-border">
         {stat("avg QPS", fmt(r.avgQps))}
         {stat("peak QPS", fmt(r.peakQps))}
         {stat("requests / day", fmt(r.totalReqPerDay, 0))}
@@ -100,51 +95,21 @@ function CapacityEstimator() {
 export function SystemDesignTab() {
     return (
     <div>
-      <Eyebrow>system-design.md — how the pieces fit together</Eyebrow>
-      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">Building blocks of systems at scale</h1>
+      <PageTitle>Building blocks of systems at scale</PageTitle>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
-        {SD_CONCEPTS.map((s) => {
-          const Icon = SD_ICONS[s.icon];
-          return (
-            <div key={s.title} className="p-4 rounded-xl border devlab-card-hover glass-panel">
-              <div className="flex items-center gap-2 mb-1.5">
-                <Icon size={16} className="text-muted" />
-                <h3 className="font-sans font-medium text-sm text-textMain">{s.title}</h3>
-              </div>
-              <p className="font-sans text-xs leading-relaxed text-muted">{s.desc}</p>
-            </div>
-          );
-        })}
-      </div>
+      <section className="mb-12">
+        <SectionTitle>Core patterns</SectionTitle>
+        <TermList items={SD_CONCEPTS.map((c) => ({ term: c.title, desc: c.desc }))} />
+      </section>
 
-      <div className="mb-6">
+      <div className="mb-12">
         <CapacityEstimator />
       </div>
 
-      <div>
-        <div className="flex items-center gap-1.5 mb-2">
-          <BookOpen size={16} className="text-muted" />
-          <h3 className="font-sans font-medium text-sm text-textMain">Further reading</h3>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {SD_RESOURCES.map((r) => (
-            <a
-              key={r.url}
-              href={r.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border block devlab-card-hover glass-panel"
-            >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-sans text-sm font-medium text-textMain">{r.title}</span>
-                <ExternalLink size={14} className="text-muted" />
-              </div>
-              <p className="font-sans text-xs leading-relaxed text-muted">{r.blurb}</p>
-            </a>
-          ))}
-        </div>
-      </div>
+      <section>
+        <SectionTitle>Further reading</SectionTitle>
+        <ReadingList items={SD_RESOURCES} />
+      </section>
     </div>
   );
 }

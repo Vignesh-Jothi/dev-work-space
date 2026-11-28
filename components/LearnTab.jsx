@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { Pill, Eyebrow } from "./Pill";
+import { Pill, PageTitle } from "./Pill";
 
 const FEED = [
   { id: 1, type: "learn", tag: "AI", title: "Treat LLM output as a draft, not an answer", blurb: "Review generated code the way you'd review a junior dev's PR — check assumptions, edge cases, and dependencies before merging." },
@@ -34,63 +34,58 @@ export function LearnTab() {
 
   return (
     <div>
-      <Eyebrow>learn.md — curated signal from the web</Eyebrow>
-      <h1 className="font-sans text-3xl font-medium mb-6 text-textMain tracking-tight">
-        What to pick up<br/>What to put down
-      </h1>
+      <PageTitle>What to pick up, and what to put down</PageTitle>
 
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <div className="flex items-center gap-2 flex-1 px-3 h-9 rounded-lg border border-border bg-panel focus-within:border-amber transition-colors">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+        <label className="flex items-center gap-2 flex-1 px-3 h-10 rounded border border-border bg-panel focus-within:border-ink transition-colors cursor-text">
           <Search size={16} className="text-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search" aria-label="Search notes"
-            className="font-sans bg-transparent outline-none focus-visible:!outline-none text-sm flex-1 text-textMain placeholder:text-muted/60"
+            placeholder="Search notes"
+            aria-label="Search notes"
+            className="font-sans bg-transparent outline-none focus-visible:!outline-none text-sm flex-1 self-stretch text-textMain placeholder:text-muted"
           />
-        </div>
-        <div className="flex gap-2">
+        </label>
+        <div className="flex gap-1">
           <Pill active={kind === "all"} onClick={() => setKind("all")}>All</Pill>
-          <Pill active={kind === "learn"} onClick={() => setKind("learn")}>Learn</Pill>
-          <Pill active={kind === "unlearn"} onClick={() => setKind("unlearn")}>Unlearn</Pill>
+          <Pill active={kind === "learn"} onClick={() => setKind("learn")}>Pick up</Pill>
+          <Pill active={kind === "unlearn"} onClick={() => setKind("unlearn")}>Put down</Pill>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex flex-wrap gap-1 mb-6">
         {TAGS.map((t) => (
           <Pill key={t} active={tag === t} onClick={() => setTag(t)}>{t}</Pill>
         ))}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      {/* ruled like lined paper: + to pick up, struck through in red pencil to put down */}
+      <ul className="border-t border-border">
         {filtered.map((f) => {
           const learn = f.type === "learn";
-          const dotClass = learn ? "bg-green" : "bg-red";
-          
           return (
-            <div key={f.id} className="p-5 rounded-xl border glass-panel devlab-card-hover">
-              <div className="flex items-center justify-between mb-3">
-                <span className="flex items-center gap-2 font-mono text-xs text-muted">
-                  <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
-                  {learn ? "learn" : "unlearn"}
-                </span>
-                <span className="font-mono text-[11px] text-muted">{f.tag}</span>
+            <li key={f.id} className="grid grid-cols-[28px_1fr] sm:grid-cols-[28px_1fr_auto] gap-x-3 py-5 border-b border-border">
+              <span aria-hidden="true" className={`font-mono text-lg leading-6 font-medium ${learn ? "text-textMain" : "text-accent"}`}>
+                {learn ? "+" : "−"}
+              </span>
+              <div className="max-w-[68ch]">
+                <h3 className={`font-medium leading-6 text-textMain ${learn ? "" : "line-through decoration-accent decoration-[1.5px]"}`}>
+                  <span className="sr-only">{learn ? "Pick up: " : "Put down: "}</span>
+                  {f.title}
+                </h3>
+                <p className="text-sm leading-6 mt-1 text-muted">{f.blurb}</p>
               </div>
-              <h3 className="font-sans font-medium mb-2 text-textMain">
-                {f.title}
-              </h3>
-              <p className="font-sans text-sm leading-relaxed text-muted">
-                {f.blurb}
-              </p>
-            </div>
+              <span className="col-start-2 sm:col-start-auto mt-2 sm:mt-0 text-sm leading-6 text-muted">{f.tag}</span>
+            </li>
           );
         })}
-        {filtered.length === 0 && (
-          <p className="font-sans text-sm col-span-2 text-muted text-center py-10 rounded-xl border border-border border-dashed">
-            Nothing matches that filter yet — try a different tag or search term.
-          </p>
-        )}
-      </div>
+      </ul>
+      {filtered.length === 0 && (
+        <p className="text-sm text-muted py-10">
+          No notes match. Clear the search or pick another tag.
+        </p>
+      )}
     </div>
   );
 }

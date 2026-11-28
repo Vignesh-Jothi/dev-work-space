@@ -9,8 +9,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Fira Code"', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         main: 'rgb(var(--bg-main) / <alpha-value>)',
@@ -19,10 +19,11 @@ export default {
         border: 'rgb(var(--color-border) / <alpha-value>)',
         textMain: 'rgb(var(--text-main) / <alpha-value>)',
         muted: 'rgb(var(--text-muted) / <alpha-value>)',
-        
-        amber: 'rgb(var(--accent-amber) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        red: 'rgb(var(--accent) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
         green: 'rgb(var(--accent-green) / <alpha-value>)',
-        red: 'rgb(var(--accent-red) / <alpha-value>)',
+        ochre: 'rgb(var(--accent-ochre) / <alpha-value>)',
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards',

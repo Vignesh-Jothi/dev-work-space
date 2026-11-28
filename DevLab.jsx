@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { BookOpen, Calculator, Terminal, Bot, Network } from "lucide-react";
+import { BookOpen, Calculator, Terminal, Bot, Network, Sun, Moon } from "lucide-react";
 import {
   ThemeProvider, useTheme,
   LearnTab, PlaygroundTab, DsaTab, AgentsTab, SystemDesignTab, Sidebar, LoadingState
 } from "./components";
 
 const TAB_META = [
-  { id: "learn", label: "learn.md", desc: "Curated signal — what to pick up, what to put down", icon: BookOpen },
+  { id: "learn", label: "learn.md", desc: "Notes on habits worth picking up and dropping", icon: BookOpen },
   { id: "playground", label: "playground.js", desc: "An interactive sandbox for functions and numbers", icon: Calculator },
   { id: "dsa", label: "dsa practice", desc: "Practice problems in the language you actually use", icon: Terminal },
   { id: "agents", label: "agents.md", desc: "Write and preview context files for AI coding agents", icon: Bot },
@@ -48,22 +48,18 @@ function DevLabInner() {
       <Sidebar tabs={TAB_META} activeTab={activeTab} onTabChange={changeTab} />
 
       <div className="order-1 sm:order-2 flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-6 h-16 glass-header">
-          <div className="flex items-center gap-2.5 min-w-0 animate-fade-in-up">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-raised text-muted">
-              <active.icon size={16} />
-            </div>
-            <div className="min-w-0">
-              <div className="font-mono text-sm font-medium truncate text-textMain">{active.label}</div>
-              <div className="text-xs truncate hidden sm:block text-muted">{active.desc}</div>
-            </div>
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 sm:px-8 h-14 bg-main border-b border-border">
+          <div className="flex items-baseline gap-3 min-w-0">
+            <span className="font-mono text-sm text-textMain shrink-0">{active.label}</span>
+            <span className="text-sm truncate hidden sm:block text-muted">{active.desc}</span>
           </div>
           <div className="sm:hidden">
             <button
               onClick={toggle}
-              className="font-mono text-[11px] px-3 py-1.5 rounded-full border border-border text-textMain bg-raised active:scale-[0.98] transition-colors"
+              aria-label="Toggle light or dark theme"
+              className="w-9 h-9 rounded-md flex items-center justify-center text-muted hover:text-textMain hover:bg-raised transition-colors active:scale-[0.98]"
             >
-              {mode === "dark" ? "light" : "dark"}
+              {mode === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
           </div>
         </header>
@@ -77,13 +73,13 @@ function DevLabInner() {
             ["agents", <AgentsTab />],
             ["sysdesign", <SystemDesignTab />],
           ].map(([id, el]) => (
-            <div key={id} hidden={activeTab !== id} className="max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-fade-in-up">
+            <div key={id} hidden={activeTab !== id} className="max-w-5xl mx-auto px-4 sm:px-8 pt-10 pb-12 animate-fade-in-up">
               {el}
             </div>
           ))}
-          <div className="text-center py-6 font-mono text-[11px] hidden sm:block text-muted">
-            progress saves automatically · execution sandbox: JavaScript only
-          </div>
+          <p className="max-w-5xl mx-auto px-8 pb-8 text-sm hidden sm:block text-muted">
+            Solved problems and your theme are saved in this browser. Code runs in JavaScript only.
+          </p>
         </main>
       </div>
     </div>
